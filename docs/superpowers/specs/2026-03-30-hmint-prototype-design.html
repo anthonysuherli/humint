@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hmint Prototype — Design Spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-2: #1a1a27;
+    --border: #2a2a3d;
+    --border-accent: #3d3d5c;
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --text-muted: #5a5a72;
+    --accent: #6366f1;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --cyan: #22d3ee;
+    --purple: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+  header { padding: 4rem 0 3rem; border-bottom: 1px solid var(--border); }
+  header .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; background: linear-gradient(135deg, var(--text) 0%, var(--accent-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { font-size: 1.05rem; color: var(--text-dim); max-width: 680px; }
+  .meta-row { display: flex; gap: 2rem; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
+  h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 600; margin: 3rem 0 1.25rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.1rem; font-weight: 600; margin: 1.75rem 0 0.6rem; color: var(--accent-2); }
+  h4 { font-size: 0.9rem; font-weight: 600; margin: 1.25rem 0 0.4rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.2rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); display: block; margin-bottom: 0.25rem; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--accent-2); background: rgba(99,102,241,0.08); padding: 1px 5px; border-radius: 3px; }
+  pre { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; color: var(--text-dim); margin-bottom: 1rem; line-height: 1.6; }
+  .callout { border-left: 3px solid var(--accent); padding: 0.9rem 1.25rem; margin: 1.25rem 0; background: rgba(99,102,241,0.05); border-radius: 0 8px 8px 0; }
+  .callout.warn { border-left-color: var(--amber); background: rgba(251,191,36,0.05); }
+  .callout.success { border-left-color: var(--green); background: rgba(52,211,153,0.05); }
+  .table-wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  thead th { background: var(--surface-2); padding: 0.65rem 0.9rem; text-align: left; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; border-bottom: 1px solid var(--border); }
+  tbody td { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.82rem; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(99,102,241,0.03); }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; border: 1px solid; }
+  .tag-green { border-color: var(--green); color: var(--green); }
+  .tag-amber { border-color: var(--amber); color: var(--amber); }
+  .tag-red { border-color: var(--red); color: var(--red); }
+  .tag-cyan { border-color: var(--cyan); color: var(--cyan); }
+  .arch-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.7; overflow-x: auto; white-space: pre; color: var(--text-dim); }
+  .entity-pill { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin: 2px; }
+  .ep-company { background: rgba(99,102,241,0.15); color: #818cf8; }
+  .ep-person { background: rgba(52,211,153,0.15); color: #34d399; }
+  .ep-role { background: rgba(251,191,36,0.15); color: #fbbf24; }
+  .ep-event { background: rgba(248,113,113,0.15); color: #f87171; }
+  .ep-metric { background: rgba(34,211,238,0.15); color: #22d3ee; }
+  .ep-org { background: rgba(167,139,250,0.15); color: #a78bfa; }
+  .ep-concept { background: rgba(34,211,238,0.2); color: #22d3ee; border: 1px solid rgba(34,211,238,0.3); }
+  .rel-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--green); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="label">Design Spec · hmint Prototype</div>
+  <h1>Human Capital Intelligence Engine</h1>
+  <p class="subtitle">Architecture, KG schema, API surface, and UI design for the first prototype of hmint — a semantic knowledge graph–powered financial research application for human capital intelligence.</p>
+  <div class="meta-row">
+    <span>March 30, 2026</span>
+    <span>HumInt Labs Inc</span>
+    <span>v1.0 — Prototype</span>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- SECTION 0: CONTEXT -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">00</span>Context &amp; Vision</h2>
+
+<p>hmint is HumInt Labs Inc's data engine — the technical foundation for the "Bloomberg Terminal for Human Capital." It ingests public data about companies and their people, organizes it into a semantic knowledge graph, and surfaces actionable intelligence for PE/VC diligence, investment research, and human capital analysis.</p>
+
+<p><strong>The core thesis:</strong> Human capital reporting is inconsistent and incomplete despite SEC disclosure requirements, leaving investors without precise, actionable data on how leadership and workforce practices drive financial performance. hmint fixes this by aggregating, structuring, and making queryable the human capital signal buried in public filings, profiles, and publications.</p>
+
+<p><strong>Prototype goal:</strong> Validate the end-to-end pipeline. User enters a company name or prompt → hmint fetches SEC filings → extracts the executive team, HC metrics, and management events → stores them in a semantic KG → returns a structured HC intelligence profile.</p>
+
+<div class="callout success">
+  <strong>Why start with EDGAR:</strong> SEC proxy statements (DEF 14A) and 10-K human capital sections are the richest free, authoritative, structured sources of the exact data hmint needs — executive names, titles, tenure, board composition, compensation, headcount, turnover. The edgartools integration already exists in the DelapanAI codebase and can be reused directly.
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: ARCHITECTURE -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">01</span>System Architecture</h2>
+
+<p>The system has four layers: a React frontend, a FastAPI backend with an intent router, an ingestion + KG pipeline, and FalkorDB as the graph store.</p>
+
+<div class="arch-block">
+┌─────────────────────────────────────────────────────┐
+│  User Prompt                                        │
+│  "Tell me about NVIDIA leadership"                  │
+│  /ticker NVDA  ·  /name Jensen Huang                │
+└───────────────────┬─────────────────────────────────┘
+                    │
+┌───────────────────▼─────────────────────────────────┐
+│  React Frontend  (Vite + TypeScript + Tailwind)     │
+│  · Prompt bar + slash command hints                 │
+│  · Profile dashboard (B-style, info-dense)          │
+│  · WebSocket ingestion progress bar                 │
+└───────────────────┬─────────────────────────────────┘
+                    │  REST + WebSocket
+┌───────────────────▼─────────────────────────────────┐
+│  FastAPI Backend  (Python 3.11+)                    │
+│                                                     │
+│  ① Intent Router                                    │
+│     /ticker, /name → direct routing (no LLM)        │
+│     free-form prompt → LLM extracts intent+entities │
+│                                                     │
+│  ② Ingestion Pipeline                               │
+│     edgartools → DEF 14A, 10-K, 8-K                │
+│     GLiNER → NER (persons, orgs, titles)            │
+│     LlamaIndex SchemaLLMPathExtractor → triples     │
+│                                                     │
+│  ③ KG Layer (Graphiti)                              │
+│     Episodic ingestion · Entity resolution          │
+│     Bi-temporal facts (valid_at / invalid_at)       │
+│                                                     │
+│  ④ Query Layer                                      │
+│     Hybrid search: vector + keyword + graph (RRF)   │
+│     HC Profile assembly                             │
+└───────────────────┬─────────────────────────────────┘
+                    │  Cypher
+┌───────────────────▼─────────────────────────────────┐
+│  FalkorDB  (Docker)                                 │
+│  Property graph + HNSW vector index                 │
+└─────────────────────────────────────────────────────┘
+                    ▲
+         ┌──────────┴──────────┐
+    SEC EDGAR            Google Search
+    (DEF 14A, 10-K, 8-K)    (enrichment)
+</div>
+
+<h3>Tech Stack</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Frontend</td><td>React 19, Vite, TypeScript, Tailwind</td><td>Profile dashboard + prompt interface</td></tr>
+<tr><td>Backend</td><td>Python 3.11+, FastAPI, Pydantic 2</td><td>API server, intent routing, orchestration</td></tr>
+<tr><td>KG backbone</td><td>graphiti-core (Zep)</td><td>Temporal episodic KG, entity resolution, bi-temporal edges</td></tr>
+<tr><td>Graph DB</td><td>FalkorDB (Docker)</td><td>Property graph storage + HNSW vector index. 496× faster P99 than Neo4j.</td></tr>
+<tr><td>Extraction — NER</td><td>GLiNER</td><td>Zero-shot NER, CPU-viable, outperforms ChatGPT on NER benchmarks</td></tr>
+<tr><td>Extraction — relations</td><td>LlamaIndex SchemaLLMPathExtractor</td><td>Schema-guided triple extraction with Pydantic validation</td></tr>
+<tr><td>LLM</td><td>Claude Sonnet 4.6 (via LiteLLM)</td><td>Intent routing, schema extraction, entity resolution fallback</td></tr>
+<tr><td>EDGAR connector</td><td>edgartools (reused from DelapanAI)</td><td>DEF 14A, 10-K, 8-K fetching</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: INTENT ROUTER -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">02</span>Intent Router</h2>
+
+<p>Every user input — whether a slash command or a natural language prompt — flows through the Intent Router before hitting a pipeline. Slash commands are parsed directly (no LLM cost). Free-form prompts use a single lightweight LLM call to extract structured intent.</p>
+
+<h3>Slash Commands (fast path)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Command</th><th>Routes to</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>/ticker SYMBOL</code></td><td>Company pipeline</td><td><code>/ticker NVDA</code></td></tr>
+<tr><td><code>/name FULL_NAME</code></td><td>Person pipeline</td><td><code>/name Jensen Huang</code></td></tr>
+<tr><td><code>/company NAME</code></td><td>Company pipeline (no ticker)</td><td><code>/company HumInt Labs</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Free-form Prompt (LLM routing)</h3>
+<p>A single LLM call extracts a structured <code>IntentResult</code> from the prompt:</p>
+<pre>{
+  "intent":       "company_profile" | "person_profile" | "event_query" | "semantic_search",
+  "entities":     [{ "type": "ticker" | "company" | "person", "value": "NVDA" }],
+  "time_context": "last 6 months" | null
+}</pre>
+
+<p>The router then checks whether the KG already has fresh data for the extracted entities. If yes, returns immediately from the KG. If no, triggers ingestion and returns a <code>job_id</code> for WebSocket tracking.</p>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: SEMANTIC KG SCHEMA -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">03</span>Semantic Knowledge Graph Schema</h2>
+
+<p>The KG is <strong>hybrid</strong>: a symbolic graph of typed entities and relationships, with a vector embedding on every node for semantic similarity search. The two layers are queried together and fused via Reciprocal Rank Fusion (RRF).</p>
+
+<div class="callout">
+  <strong>Temporal by default:</strong> Graphiti attaches <code>valid_at</code> and <code>invalid_at</code> to every edge automatically, keyed to the source filing date. Every fact knows when it was true. This is the core differentiator for diligence — answering "who was CFO during the 2022 restructuring?" requires temporal tracking that no other framework provides without custom implementation.
+</div>
+
+<h3>Entity Types</h3>
+<p>All nodes get a vector embedding generated from their <strong>semantic text summary</strong> (bio, description, or LLM-generated summary). Stored in FalkorDB's HNSW vector index.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Entity</th><th>Description</th><th>Key Attributes</th><th>Embedding Source</th></tr></thead>
+<tbody>
+<tr>
+  <td><span class="entity-pill ep-company">Company</span></td>
+  <td>Public or private corporation</td>
+  <td><code>ticker, name, sector, industry, cik</code></td>
+  <td>10-K Item 1 business description + HC section summary</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-person">Person</span></td>
+  <td>Executive, board member, key personnel</td>
+  <td><code>name, canonical_id, is_board_member</code> (<code>canonical_id</code> is auto-assigned by Graphiti entity resolution)</td>
+  <td>Full biographical text from DEF 14A + role history</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-role">Role</span></td>
+  <td>A job title held at a company</td>
+  <td><code>title, department, level</code> (C-suite / VP / Director)</td>
+  <td>Title + responsibilities text</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-event">Event</span></td>
+  <td>Management changes, M&amp;A, restructuring, IPO</td>
+  <td><code>type, date, description, filing_ref</code></td>
+  <td>8-K press release text or LLM-generated summary</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-metric">Metric</span></td>
+  <td>HC metrics disclosed in filings</td>
+  <td><code>name, value, unit, period, fiscal_year</code></td>
+  <td>Metric name + value + context sentence</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-org">Organization</span></td>
+  <td>Universities, prior employers, associations</td>
+  <td><code>name, type</code> (university / firm / nonprofit)</td>
+  <td>Name + type + known-for description</td>
+</tr>
+<tr>
+  <td><span class="entity-pill ep-concept">Concept ✦ semantic</span></td>
+  <td>Skills, expertise areas, strategic themes</td>
+  <td><code>label, definition, category</code></td>
+  <td>Label + definition — e.g. <em>"operational turnaround"</em>, <em>"M&amp;A integration"</em>, <em>"AI infrastructure"</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Relationship Types</h3>
+<p>All edges carry <code>valid_at</code> / <code>invalid_at</code> timestamps via Graphiti. Semantic relationships (<span class="tag tag-cyan">✦</span>) link entities to Concept nodes and are extracted from unstructured text.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Relationship</th><th>Source → Target</th><th>Key Edge Attributes</th></tr></thead>
+<tbody>
+<tr><td><span class="rel-pill">HOLDS_ROLE</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-role">Role</span> @ <span class="entity-pill ep-company">Company</span></td><td><code>valid_at, invalid_at</code> — core temporal edge. Tracks appointment and departure.</td></tr>
+<tr><td><span class="rel-pill">BOARD_MEMBER_OF</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-company">Company</span></td><td><code>committees</code> (audit, comp, nominating), <code>valid_at, invalid_at</code></td></tr>
+<tr><td><span class="rel-pill">REPORTS_TO</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-person">Person</span></td><td>Org chart hierarchy. Extractable from proxy statements.</td></tr>
+<tr><td><span class="rel-pill">INVOLVED_IN</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-event">Event</span></td><td>Links people to management change events.</td></tr>
+<tr><td><span class="rel-pill">IMPACTS</span></td><td><span class="entity-pill ep-event">Event</span> → <span class="entity-pill ep-company">Company</span></td><td>M&amp;A, restructuring, leadership transitions.</td></tr>
+<tr><td><span class="rel-pill">HAS_METRIC</span></td><td><span class="entity-pill ep-company">Company</span> → <span class="entity-pill ep-metric">Metric</span></td><td><code>period, fiscal_year</code> — HC KPIs over time.</td></tr>
+<tr><td><span class="rel-pill">EDUCATED_AT</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-org">Organization</span></td><td><code>degree, field_of_study</code></td></tr>
+<tr><td><span class="rel-pill">PREVIOUSLY_AT</span></td><td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-org">Organization</span></td><td>Prior employers. Enables hire-source queries.</td></tr>
+<tr>
+  <td><span class="rel-pill">HAS_EXPERTISE</span> <span class="tag tag-cyan">✦</span></td>
+  <td><span class="entity-pill ep-person">Person</span> → <span class="entity-pill ep-concept">Concept</span></td>
+  <td><code>confidence, evidence</code> — extracted from biographical text. Enables <em>"find executives with M&amp;A turnaround experience"</em>.</td>
+</tr>
+<tr>
+  <td><span class="rel-pill">ASSOCIATED_WITH</span> <span class="tag tag-cyan">✦</span></td>
+  <td><span class="entity-pill ep-company">Company</span> → <span class="entity-pill ep-concept">Concept</span></td>
+  <td><code>confidence, evidence</code> — strategic themes and HC practices. Enables <em>"companies known for talent development"</em>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Hybrid Query Flow</h3>
+<p>Example query: <em>"Find executives with experience restructuring financial services companies"</em></p>
+<ol>
+  <li><strong>Vector search:</strong> embed query → cosine similarity over Person node embeddings</li>
+  <li><strong>Concept search:</strong> match "restructuring" + "financial services" → find Concept nodes → traverse <code>HAS_EXPERTISE</code> edges</li>
+  <li><strong>Graph traversal:</strong> from matched Person nodes → follow <code>HOLDS_ROLE</code> → filter <code>PREVIOUSLY_AT</code> financial firms</li>
+  <li><strong>Fusion:</strong> Reciprocal Rank Fusion merges all three result lists → ranked answer</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: INGESTION PIPELINE -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">04</span>Ingestion Pipeline</h2>
+
+<p>The ingestion pipeline runs asynchronously when the KG does not have fresh data for a requested entity. Progress is streamed to the frontend via WebSocket.</p>
+
+<div class="arch-block">
+Company trigger (ticker or name)
+         │
+         ▼
+① Fetch filings (edgartools)
+   · DEF 14A  — executive bios, board composition, compensation
+   · 10-K     — HC section (headcount, turnover, programs)
+   · 8-K      — management change events (last 12 months)
+         │
+         ▼
+② NER pass (GLiNER)
+   · Extract person names, organization names, job titles
+   · CPU-viable, zero-shot, outperforms GPT-4 on NER benchmarks
+   · Routes low-confidence entities to LLM fallback
+         │
+         ▼
+③ Relation extraction (LlamaIndex SchemaLLMPathExtractor)
+   · Schema: KGSchema Pydantic model (entity types + relationship types)
+   · Extracts typed triples: (Person, HOLDS_ROLE, Role@Company)
+   · Extracts Concept associations: (Person, HAS_EXPERTISE, Concept)
+         │
+         ▼
+④ Graphiti episodic ingestion
+   · Each filing = one episode, timestamped with filing date
+   · Entity resolution: deduplicates against existing graph nodes
+   · Writes bi-temporal edges (valid_at keyed to filing date)
+   · Generates and stores node embeddings in FalkorDB HNSW index
+         │
+         ▼
+⑤ Google enrichment (background, non-blocking)
+   · Runs after Graphiti ingestion completes — does not delay the response
+   · Background search for each extracted executive
+   · Appends public reputation signal to Person node summary
+   · Re-embeds updated node and writes to FalkorDB
+</div>
+
+<h3>Ingestion Step Timing (estimated)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Duration</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Fetch filings</td><td>2–5s</td><td>edgartools network call</td></tr>
+<tr><td>GLiNER NER</td><td>3–8s</td><td>CPU inference on filing text</td></tr>
+<tr><td>LlamaIndex extraction</td><td>8–20s</td><td>LLM calls per document section</td></tr>
+<tr><td>Graphiti ingestion</td><td>5–15s</td><td>Entity resolution + embedding writes</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>18–48s</strong></td><td>WebSocket streams progress in real time</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: API SURFACE -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">05</span>API Surface</h2>
+
+<h3>Primary Endpoint</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+<tbody>
+<tr>
+  <td><span class="tag tag-green">POST</span></td>
+  <td><code>/query</code></td>
+  <td>Main entry point. Accepts any prompt or slash command. Returns cached profile if KG is fresh; returns <code>job_id</code> + WebSocket URL if ingestion is needed.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>Request / Response</h4>
+<pre>// Request
+{ "prompt": "Tell me about NVIDIA's leadership team" }
+{ "prompt": "/ticker NVDA" }
+{ "prompt": "/name Jensen Huang" }
+
+// Response — cached hit
+{
+  "intent": "company_profile",
+  "entities": [{ "type": "ticker", "value": "NVDA" }],
+  "cached": true,
+  "data": {
+    // company_profile → CompanyProfile shape (see GET /companies/{ticker})
+    // person_profile  → PersonProfile shape (see GET /persons/{person_id})
+    // event_query     → list of Event objects with temporal context
+    // semantic_search → ranked list of matching entities
+  },
+  "sources": [{ "filing": "DEF 14A", "date": "2025-03-14" }]
+}
+
+// Response — ingestion needed
+{
+  "cached": false,
+  "job_id": "job-abc123",
+  "ws_url": "/ws/ingest/job-abc123"
+}</pre>
+
+<h3>Ingestion Endpoints</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Path</th><th>Body</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-green">POST</span></td><td><code>/ingest/company</code></td><td><code>{ "ticker": "NVDA" }</code> or <code>{ "company_name": "NVIDIA Corporation" }</code></td></tr>
+<tr><td><span class="tag tag-green">POST</span></td><td><code>/ingest/person</code></td><td><code>{ "name": "Jensen Huang", "company": "NVIDIA" }</code> — sources: EDGAR DEF 14A bio for the named company + Google Search enrichment. LinkedIn excluded (ToS — see Section 07).</td></tr>
+<tr><td><span class="tag tag-amber">WS</span></td><td><code>/ws/ingest/{job_id}</code></td><td>Streams <code>{ "step": "...", "pct": 0–100 }</code> events until <code>"step": "done"</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Profile &amp; Search Endpoints</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-cyan">GET</span></td><td><code>/companies/{ticker}</code></td><td>Full HC profile: company info, current executives, board, HC metrics, Concepts, recent events</td></tr>
+<tr><td><span class="tag tag-cyan">GET</span></td><td><code>/companies/{ticker}/history</code></td><td>Temporal history: all HOLDS_ROLE edges with valid_at/invalid_at, full events timeline</td></tr>
+<tr><td><span class="tag tag-cyan">GET</span></td><td><code>/persons/{person_id}</code></td><td>Person profile: full role history, HAS_EXPERTISE Concepts, education, prior organizations</td></tr>
+<tr><td><span class="tag tag-cyan">GET</span></td><td><code>/search?q=...&amp;type=person|company</code></td><td>Hybrid semantic search across KG — vector + graph + RRF fusion</td></tr>
+<tr><td><span class="tag tag-cyan">GET</span></td><td><code>/graph/{entity_id}/subgraph?hops=2</code></td><td>2-hop subgraph around an entity (default <code>hops=2</code>) for frontend graph visualization (React Flow)</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: UI DESIGN -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">06</span>UI Design</h2>
+
+<p>Profile-first dashboard layout with a prompt bar. Information-dense — designed for PE/VC analysts doing diligence, not casual consumers. Prompt bar at the top handles both exploratory queries and slash commands. Below it, the HC profile surfaces all structured data at a glance.</p>
+
+<h3>Screen 1 — Prompt Bar / Home</h3>
+<ul>
+  <li>Full-width prompt bar with placeholder: <em>"Ask about a company or person…"</em></li>
+  <li>Slash command hints below: <code>/ticker</code>, <code>/name</code>, <code>/company</code></li>
+  <li>Recent queries list</li>
+  <li>On submit: if ingestion needed, show WebSocket progress bar (step labels + percentage)</li>
+</ul>
+
+<h3>Screen 2 — Company HC Profile</h3>
+<ul>
+  <li><strong>Header bar:</strong> company name, ticker, sector, last filing date, refresh button</li>
+  <li><strong>HC Metrics row:</strong> employee count, avg C-suite tenure, leadership changes (12mo), board diversity — as metric cards</li>
+  <li><strong>C-Suite panel:</strong> list of current executives with name, title, tenure. Click → Person profile</li>
+  <li><strong>Board panel:</strong> board members with committee memberships and tenure</li>
+  <li><strong>Events timeline:</strong> recent management changes, M&amp;A events from 8-K filings</li>
+  <li><strong>Concepts panel:</strong> semantic tags — strategic themes and expertise areas associated with the company</li>
+  <li><strong>Sources footer:</strong> which filings were ingested and when</li>
+</ul>
+
+<h3>Screen 3 — Person Profile</h3>
+<ul>
+  <li><strong>Header:</strong> name, current role, current company, tenure</li>
+  <li><strong>Role history timeline:</strong> all HOLDS_ROLE edges with dates (temporal)</li>
+  <li><strong>Expertise Concepts:</strong> HAS_EXPERTISE tags with confidence and evidence snippet</li>
+  <li><strong>Education:</strong> EDUCATED_AT links</li>
+  <li><strong>Prior organizations:</strong> PREVIOUSLY_AT links</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: DATA SOURCES -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">07</span>Data Sources — Prototype Scope</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Source</th><th>Pipeline</th><th>Status</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>SEC EDGAR — DEF 14A, 10-K, 8-K</td><td>Company + Person</td><td><span class="tag tag-green">In scope</span></td><td>edgartools connector reused from DelapanAI</td></tr>
+<tr><td>Google Search (enrichment)</td><td>Person</td><td><span class="tag tag-green">In scope</span></td><td>Background, non-blocking pass after EDGAR extraction completes. Does not delay profile response.</td></tr>
+<tr><td>Reddit</td><td>Company</td><td><span class="tag tag-amber">Phase 2</span></td><td>Public reputation signal</td></tr>
+<tr><td>X / Twitter</td><td>Both</td><td><span class="tag tag-amber">Phase 2</span></td><td>Requires paid API tier</td></tr>
+<tr><td>LinkedIn</td><td>Person</td><td><span class="tag tag-red">Deferred</span></td><td>ToS risk — requires alternative strategy</td></tr>
+<tr><td>Crunchbase</td><td>Company</td><td><span class="tag tag-amber">Phase 2</span></td><td>Free tier available for funding + team data</td></tr>
+<tr><td>Glassdoor / Teamblind</td><td>Company</td><td><span class="tag tag-red">Deferred</span></td><td>No official API — scraping increasingly blocked</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout warn">
+  <strong>Legal note:</strong> Several sources in Hason's Phase 1 spec carry significant legal exposure in the prototype context — personal credit/financial filings (FCRA regulated), EEO/biological demographics (protected class data), criminal records (FCRA + state law), and LinkedIn (ToS). These are excluded from the prototype scope and require legal review and appropriate data agreements before implementation.
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: OUT OF SCOPE -->
+<!-- ============================================================ -->
+
+<h2><span class="section-num">08</span>Out of Scope — Prototype</h2>
+<ul>
+  <li>Schema evolution (proposer-critic agent loop) — start with fixed schema, evolve later</li>
+  <li>GNN-RAG / Think-on-Graph — research-grade, skip for prototype</li>
+  <li>FIBO ontology — 2,436 OWL classes is overkill; FinDKG-inspired schema is sufficient</li>
+  <li>Graph visualization (React Flow subgraph rendering) — <code>/graph/{id}/subgraph</code> endpoint is built, UI rendering is Phase 2</li>
+  <li>Financial correlation models — Hason's Phase 2 after the data engine is validated</li>
+  <li>Person pipeline (LinkedIn) — deferred pending legal strategy</li>
+  <li>Multi-user auth, billing, subscriptions — post-validation</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+
+<div style="padding: 3rem 0 2rem; border-top: 1px solid var(--border); margin-top: 3rem; text-align: center;">
+  <p style="font-size: 0.75rem; color: var(--text-muted);">
+    hmint · HumInt Labs Inc · Design Spec v1.0 · March 30, 2026
+  </p>
+</div>
+
+</div>
+</body>
+</html>
