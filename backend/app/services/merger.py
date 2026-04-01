@@ -58,7 +58,7 @@ class FindingMerger:
                     group.append(f2)
                     used.add(j)
             used.add(i)
-            merged.append(self._consolidate(group))
+            merged.append(self._consolidate(group, category=category))
 
         return merged
 
@@ -71,6 +71,9 @@ class FindingMerger:
             "education": self._match_education,
             "publication": self._match_publication,
             "news_article": self._match_news,
+            "company_profile": self._match_company_profile,
+            "company_narrative": self._match_company_narrative,
+            "key_person": self._match_key_person,
         }
         return matchers.get(category, self._match_never)
 
@@ -125,6 +128,20 @@ class FindingMerger:
         ah, bh = a.content.get("headline", ""), b.content.get("headline", "")
         return self._similar(ah, bh)
 
+    def _match_company_profile(self, a: FindingCreate, b: FindingCreate) -> bool:
+        """Profiles for same entity always merge — combine structured fields."""
+        return a.entity_name == b.entity_name
+
+    def _match_company_narrative(self, a: FindingCreate, b: FindingCreate) -> bool:
+        """Narratives for same entity always merge — keep longest per section."""
+        return a.entity_name == b.entity_name
+
+    def _match_key_person(self, a: FindingCreate, b: FindingCreate) -> bool:
+        """Same person by fuzzy name match."""
+        name_a = a.content.get("name", a.entity_name)
+        name_b = b.content.get("name", b.entity_name)
+        return self._similar(name_a, name_b)
+
     def _match_never(self, a: FindingCreate, b: FindingCreate) -> bool:
         return False
 
@@ -133,7 +150,7 @@ class FindingMerger:
             return False
         return SequenceMatcher(None, a.lower(), b.lower()).ratio() >= self.fuzzy_threshold
 
-    def _consolidate(self, group: list[FindingCreate]) -> FindingCreate:
+    def _consolidate(self, group: list[FindingCreate], category: str = "") -> FindingCreate:
         if len(group) == 1:
             return group[0]
 
@@ -144,6 +161,9 @@ class FindingMerger:
             for k, v in f.content.items():
                 if v is not None and merged_content.get(k) is None:
                     merged_content[k] = v
+                elif category == "company_narrative" and isinstance(v, str) and isinstance(merged_content.get(k), str):
+                    if len(v) > len(merged_content[k]):
+                        merged_content[k] = v
 
         combined_provenance = []
         for f in group:

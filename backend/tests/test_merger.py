@@ -4,6 +4,52 @@ from app.services.merger import FindingMerger
 from app.schemas.findings import FindingCreate
 
 
+def _make_finding(**kwargs):
+    defaults = {
+        "entity_type": "company", "entity_name": "TestCo", "facet": "company_profile",
+        "category": "company_profile", "content": {}, "confidence": 0.7,
+        "extraction_method": "crawl4ai_llm",
+    }
+    defaults.update(kwargs)
+    return FindingCreate(**defaults)
+
+
+def test_merge_company_profile_deduplicates():
+    merger = FindingMerger()
+    findings = [
+        _make_finding(content={"founded_year": 2017, "industry": "Defense"}, confidence=0.8),
+        _make_finding(content={"founded_year": 2017, "hq_location": "Costa Mesa"}, confidence=0.6),
+    ]
+    merged = merger.merge_within_facet(findings)
+    assert len(merged) == 1
+    assert merged[0].content["founded_year"] == 2017
+    assert merged[0].content.get("hq_location") == "Costa Mesa"
+
+
+def test_merge_company_narrative_keeps_longest():
+    merger = FindingMerger()
+    findings = [
+        _make_finding(category="company_narrative", content={"history_summary": "Short."}, confidence=0.5),
+        _make_finding(category="company_narrative", content={"history_summary": "A much longer and more detailed history summary paragraph."}, confidence=0.7),
+    ]
+    merged = merger.merge_within_facet(findings)
+    assert len(merged) == 1
+    assert "longer" in merged[0].content["history_summary"]
+
+
+def test_merge_key_person_deduplicates_by_name():
+    merger = FindingMerger()
+    findings = [
+        _make_finding(entity_type="person", entity_name="Palmer Luckey", category="key_person",
+                      content={"name": "Palmer Luckey", "title": "Founder"}, confidence=0.9),
+        _make_finding(entity_type="person", entity_name="Palmer Luckey", category="key_person",
+                      content={"name": "Palmer Luckey", "title": "CEO & Founder"}, confidence=0.7),
+    ]
+    merged = merger.merge_within_facet(findings)
+    assert len(merged) == 1
+    assert merged[0].confidence == 0.9
+
+
 def make_finding(**kwargs) -> FindingCreate:
     defaults = {
         "entity_type": "company",
