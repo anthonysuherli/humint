@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Due Diligence Report — Anduril Industries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1040;
+            --primary-mid: #2d1b69;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --teal: #14b8a6;
+            --teal-glow: rgba(20, 184, 166, 0.25);
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --sky: #38bdf8;
+
+            /* Glass tokens */
+            --glass-bg: rgba(255, 255, 255, 0.62);
+            --glass-bg-strong: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --glass-border-subtle: rgba(255, 255, 255, 0.25);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+            --glass-shadow-hover: 0 8px 32px rgba(31, 38, 135, 0.14);
+            --glass-blur: blur(18px) saturate(180%);
+
+            --text: #1e1b4b;
+            --text-secondary: #4c4677;
+            --text-muted: #8b85ad;
+
+            --radius: 20px;
+            --radius-sm: 14px;
+            --radius-pill: 100px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Source Serif 4", "Computer Modern Serif", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+            background: #f0ecf8;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 15% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 85% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse 70% 50% at 50% 85%, rgba(20, 184, 166, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 40% at 70% 70%, rgba(244, 63, 94, 0.06) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 13.5px;
+            -webkit-font-smoothing: antialiased;
+            font-feature-settings: "onum" 1, "pnum" 1;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 40%, #3730a3 70%, #4f46e5 100%);
+            color: #fff;
+            padding: 40px 48px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 70%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--teal), var(--accent-light), var(--sky), var(--teal));
+        }
+        .header-label {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--teal);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .header h1 {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .header-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+            position: relative;
+        }
+        .stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 14px 22px;
+            min-width: 90px;
+        }
+        .stat-value {
+            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .stat-label {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.45);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            font-family: "Inter", -apple-system, sans-serif;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .badge-complete {
+            background: rgba(16, 185, 129, 0.18);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .badge-failed {
+            background: rgba(244, 63, 94, 0.18);
+            color: var(--rose);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+        }
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.18);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .badge-positive {
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .badge-negative {
+            background: rgba(244, 63, 94, 0.12);
+            color: #e11d48;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+        .badge-neutral {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        .conf-high {
+            background: rgba(16, 185, 129, 0.14);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .conf-med {
+            background: rgba(245, 158, 11, 0.14);
+            color: #b45309;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .conf-low {
+            background: rgba(244, 63, 94, 0.14);
+            color: #e11d48;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        /* Header-specific badge */
+        .header .badge-complete {
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+            border-color: rgba(110, 231, 183, 0.3);
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        /* ===== GLASS PANELS ===== */
+        .section {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .section:hover {
+            box-shadow: var(--glass-shadow-hover);
+            transform: translateY(-1px);
+        }
+        .section-head {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .section-head h2 {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.2px;
+        }
+        .section-head .tag {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(99, 102, 241, 0.08);
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+        }
+        .section-body { padding: 0; }
+        .section-body.padded { padding: 20px 24px; }
+
+        /* ===== GAP WARNING ===== */
+        .gap-box {
+            background: rgba(245, 158, 11, 0.08);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.06);
+        }
+        .gap-box .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+        .gap-box .gap-label {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #b45309;
+        }
+        .gap-box .gap-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .gap-chip {
+            font-family: "Inter", -apple-system, sans-serif;
+            background: rgba(245, 158, 11, 0.12);
+            color: #92400e;
+            padding: 3px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: capitalize;
+            border: 1px solid rgba(245, 158, 11, 0.18);
+        }
+
+        /* ===== TABLES ===== */
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.06);
+            font-size: 12.5px;
+        }
+        th {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            background: rgba(99, 102, 241, 0.04);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.08);
+            white-space: nowrap;
+        }
+        tbody tr { transition: background 0.15s ease; }
+        tbody tr:hover { background: rgba(99, 102, 241, 0.04); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        /* Alternate row tinting */
+        tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        tbody tr:nth-child(even):hover {
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        /* Key-value table */
+        .kv-table th {
+            width: 160px;
+            background: none;
+            text-transform: none;
+            font-size: 12px;
+            letter-spacing: 0;
+            color: var(--text-muted);
+            font-weight: 500;
+            vertical-align: top;
+        }
+        .kv-table td {
+            font-weight: 600;
+            color: var(--text);
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+
+        /* ===== TWO-COL GRID ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* ===== PERSON ===== */
+        .person-bar {
+            padding: 16px 24px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.06) 0%, rgba(20, 184, 166, 0.04) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", -apple-system, sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+        .person-bar h2 {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+
+        .sub-label {
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            padding: 14px 20px 6px;
+        }
+
+        .empty {
+            color: var(--text-muted);
+            font-style: italic;
+            padding: 10px 20px 14px;
+            font-size: 12.5px;
+        }
+
+        /* ===== LINKS ===== */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+        a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+            text-decoration-color: var(--accent-glow);
+            text-underline-offset: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 28px 24px;
+            color: var(--text-muted);
+            font-family: "Inter", -apple-system, sans-serif;
+            font-size: 10px;
+            margin-top: 12px;
+            letter-spacing: 0.2px;
+            line-height: 1.8;
+        }
+        .footer strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .footer .disclaimer {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--glass-border-subtle);
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body {
+                background: #fff !important;
+                background-image: none !important;
+                font-size: 11px;
+            }
+            .section {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: #fff;
+                border: 1px solid #e5e7eb;
+                box-shadow: none;
+                transform: none !important;
+            }
+            .section:hover { box-shadow: none; transform: none; }
+            .header {
+                padding: 24px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .stat {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .container { padding: 12px 0; }
+            .section { break-inside: avoid; }
+            .badge, .conf-high, .conf-med, .conf-low,
+            .badge-positive, .badge-negative, .badge-neutral,
+            .badge-complete, .badge-failed, .badge-pending {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header { padding: 20px 16px 18px; }
+            .header h1 { font-size: 20px; }
+            .header-top { flex-wrap: wrap; gap: 8px; }
+            .container { padding: 14px 10px; }
+            .section { border-radius: var(--radius-sm); margin-bottom: 16px; }
+
+            .header-stats { flex-wrap: wrap; gap: 8px; }
+            .stat { min-width: 0; flex: 1 1 calc(50% - 8px); padding: 10px 12px; }
+            .stat-value { font-size: 18px; }
+            .stat-label { font-size: 8px; }
+
+            /* Section heads */
+            .section-head { padding: 12px 14px; flex-wrap: wrap; gap: 6px; }
+            .section-head h2 { font-size: 13px; }
+            .section-body.padded { padding: 14px; }
+
+            /* Tables: horizontal scroll wrapper */
+            .section-body { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            table { min-width: 480px; }
+            th, td { padding: 8px 12px; font-size: 11.5px; }
+            th { font-size: 9px; }
+
+            /* KV tables stay single-column on mobile */
+            .kv-table { min-width: 0; }
+            .kv-table th { width: auto; min-width: 100px; font-size: 11px; }
+            .kv-table td { font-size: 12px; }
+
+            /* Person bars */
+            .person-bar { padding: 12px 14px; gap: 10px; }
+            .person-bar h2 { font-size: 14px; }
+            .avatar { width: 34px; height: 34px; font-size: 14px; border-radius: 10px; }
+
+            .sub-label { padding: 10px 14px 4px; font-size: 9px; }
+            .empty { padding: 8px 14px 10px; font-size: 11.5px; }
+
+            /* Gap box */
+            .gap-box { padding: 12px 14px; flex-direction: column; gap: 8px; }
+
+            /* Footer */
+            .footer { padding: 20px 14px; }
+        }
+
+        @media (max-width: 420px) {
+            .header h1 { font-size: 17px; }
+            .stat { flex: 1 1 calc(50% - 6px); padding: 8px 10px; }
+            .stat-value { font-size: 16px; }
+            .section-head h2 { font-size: 12px; }
+            .section-head .tag { font-size: 9px; padding: 2px 8px; }
+            th, td { padding: 6px 10px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="header-label">Due Diligence Dossier</div>
+    <div class="header-top">
+        <h1>Anduril Industries</h1>
+        <span class="badge badge-complete">complete</span>
+    </div>
+    <div class="header-stats">
+        <div class="stat">
+            <div class="stat-value">61</div>
+            <div class="stat-label">Findings</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Persons</div>
+        </div>
+        
+        <div class="stat">
+            <div class="stat-value">6/6</div>
+            <div class="stat-label">Facets</div>
+        </div>
+        
+        
+        <div class="stat">
+            <div class="stat-value">207.1s</div>
+            <div class="stat-label">Duration</div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ===== GAP WARNINGS ===== -->
+
+
+<!-- ===== COMPANY PROFILE + SEC FILING (side by side) ===== -->
+
+<div class="grid-2">
+    <div class="section">
+        <div class="section-head">
+            <h2>Company Overview</h2>
+            <span class="tag">Corporate Registry</span>
+        </div>
+        <div class="section-body">
+            <table class="kv-table">
+                
+                
+                
+                
+                
+            </table>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-head">
+            <h2>SEC Filings</h2>
+            <span class="tag">EDGAR</span>
+        </div>
+        <div class="section-body">
+            <table class="kv-table">
+                
+                <tr><th>CIK</th><td>0001878888</td></tr>
+                
+                
+                <tr><th>Form Type</th><td>D</td></tr>
+                
+                
+                <tr><th>Filing Date</th><td>2021-08-18</td></tr>
+                
+                
+                
+                <tr><th>Exemption</th><td>Section 3(c)(1)</td></tr>
+                
+                
+                
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===== FUNDING HISTORY TABLE ===== -->
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<div class="section">
+    <div class="section-head">
+        <h2>Funding History</h2>
+        <span class="tag">7 rounds</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>Round</th>
+                    <th>Amount</th>
+                    <th>Valuation</th>
+                    <th>Date</th>
+                    <th>Investors</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Seed Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td>September 11, 2019</td>
+                    <td>Andreessen Horowitz, General Catalyst, 8VC, Founders Fund</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series C Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td>July 01, 2020</td>
+                    <td>Valor Equity Partners</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series D Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td>June 17, 2021</td>
+                    <td>D1 Capital Partners</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series E Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$1,480,000,000</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">—</td>
+                    <td>December 01, 2022</td>
+                    <td>WCM Investment Management, MVP Ventures, Lightspeed Venture Partners, US Innovative Technology Fund</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series F Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$1,500,000,000</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$14,000,000,000</td>
+                    <td>August 07, 2024</td>
+                    <td>Altimeter Capital, Morgan Stanley, Sands Capital, Fidelity Investments, Baillie Gifford, Franklin Templeton Investments</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series G Round</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$2,500,000,000</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$30,500,000,000</td>
+                    <td>June 05, 2025</td>
+                    <td>Founders Fund, Sands Capital, Fidelity, Andreessen Horowitz</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Series H (In Progress)</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$8,000,000,000</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11.5px">$60,000,000,000</td>
+                    <td>March 2026</td>
+                    <td>Thrive Capital, Andreessen Horowitz, Lux Capital, Founders Fund</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank">link</a></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- ===== PERSONS ===== -->
+
+<div class="section">
+    <div class="person-bar">
+        <div class="avatar">P</div>
+        <h2>Palmer Luckey</h2>
+    </div>
+    <div class="section-body">
+
+        <!-- Career -->
+        <div class="sub-label">Career History</div>
+        
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Company</th><th>Period</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Founder</strong></td>
+                    <td>Anduril Industries Inc.</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2017 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Founded the military technology company focused on autonomous drones and sensors for military applications</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Founder</strong></td>
+                    <td>ModRetro</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Founded an online forum focused on gaming, software, computers and electronics</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Founder</strong></td>
+                    <td>Oculus VR</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2012 – 2014
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Founded virtual reality company and designed the Oculus Rift headset</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Employee</strong></td>
+                    <td>Facebook (Meta)</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2014 – 2017
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Worked on VR after Facebook acquired Oculus for $2 billion</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Lab Technician</strong></td>
+                    <td>USC Institute for Creative Technologies Mixed Reality Lab</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2010 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Worked on virtual reality prototypes under David Nelson</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+        <!-- Education -->
+        <div class="sub-label">Education</div>
+        
+        <table>
+            <thead>
+                <tr><th>Institution</th><th>Degree</th><th>Field</th><th>Year</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>California State University, Long Beach</strong></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+        <!-- Patents -->
+        
+
+        <!-- Publications -->
+        
+        <div class="sub-label">Publications</div>
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Journal</th><th>Year</th><th>Citations</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Palmer Luckey and the rise of contemporary virtual reality</strong></td>
+                    <td style="font-style:italic">Convergence</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2020</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+    </div>
+</div>
+
+<div class="section">
+    <div class="person-bar">
+        <div class="avatar">B</div>
+        <h2>Brian Schimpf</h2>
+    </div>
+    <div class="section-body">
+
+        <!-- Career -->
+        <div class="sub-label">Career History</div>
+        
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Company</th><th>Period</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>CEO and Co-Founder</strong></td>
+                    <td>Anduril Industries</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2017 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Co-founded defense technology company with Palmer Luckey, Trae Stephens, Matt Grimm, and Joseph Chen in 2017. Drives strategic direction and product roadmap of the company. The company focuses on autonomous weapons systems, surveillance technology, and military applications, with contracts worth over $1 billion with U.S. and allied governments.</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Director of Engineering</strong></td>
+                    <td>Palantir Technologies</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2014 – 2017
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Led large engineering organization developing and deploying data integration and analysis products. Built the Foundry product that is now deployed worldwide. Served numerous domestic and international government organizations across intelligence, defense, and law enforcement sectors.</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Forward Deployed Engineer</strong></td>
+                    <td>Palantir Technologies</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2007 – 2014
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Early hire at Palantir Technologies, worked directly with customers on challenging technical problems related to data integration and analysis.</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Developer</strong></td>
+                    <td>Cornell DARPA Urban Challenge Team</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2006 – 2007
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Founder and Lead of Cornell University&#39;s autonomous vehicle research program. Led teams that competed in the DARPA Grand Challenge and Urban Challenge. Published several technical papers on autonomous vehicles.</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+        <!-- Education -->
+        <div class="sub-label">Education</div>
+        
+        <p class="empty">No education records found.</p>
+        
+
+        <!-- Patents -->
+        
+
+        <!-- Publications -->
+        
+        <div class="sub-label">Publications</div>
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Journal</th><th>Year</th><th>Citations</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Future Crimes: Inside the Digital Underground and the Battle for Our Connected World</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2016</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>The surveillant assemblage</strong></td>
+                    <td style="font-style:italic">The British Journal of Sociology</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2000</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Palmer Luckey and the rise of contemporary virtual reality</strong></td>
+                    <td style="font-style:italic">Convergence</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2020</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Constructing a virtual wall: Race and citizenship in US–Mexico border policing</strong></td>
+                    <td style="font-style:italic">Journal of the Southwest</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2008</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Failing worse? Science, security and the birth of a border technology</strong></td>
+                    <td style="font-style:italic">European Journal of International Relations</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2018</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>EU Border technologies and the co-production of security &#39;problems&#39; and &#39;solutions&#39;</strong></td>
+                    <td style="font-style:italic">Journal of Ethnic and Migration Studies</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2020</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Technology and Social Theory</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2011</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Border Policing and Security Technologies</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2019</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Team Cornell&#39;s Skynet: Robust Perception and Planning in an Urban Environment</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">271</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Sensitivity analysis of an optimization-based trajectory planner for autonomous vehicles in urban environments</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>A Mathematical Model of Heat Flux</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Evolution of Viviparity: Constraints on Egg Retention</strong></td>
+                    <td style="font-style:italic">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Therapeutic potential of SGN-CD19B, a PBD-based anti-CD19 drug conjugate, for treatment of B-cell malignancies</strong></td>
+                    <td style="font-style:italic">Blood</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">2017</td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+    </div>
+</div>
+
+<div class="section">
+    <div class="person-bar">
+        <div class="avatar">T</div>
+        <h2>Trae Stephens</h2>
+    </div>
+    <div class="section-body">
+
+        <!-- Career -->
+        <div class="sub-label">Career History</div>
+        
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Company</th><th>Period</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Co-Founder and Executive Chairman</strong></td>
+                    <td>Anduril Industries</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2017 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Co-founded the defense technology company focused on autonomous systems alongside Palmer Luckey and other former Palantir colleagues</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Partner</strong></td>
+                    <td>Founders Fund</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2014 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Venture capitalist at Peter Thiel&#39;s firm, investing across sectors with particular interest in government space startups</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Early Employee</strong></td>
+                    <td>Palantir Technologies</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        2008 – Present
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Led teams focused on growth in intelligence/defense space and international expansion, integral part of product team</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Adjunct Faculty Member</strong></td>
+                    <td>Georgetown University</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Taught while working at Palantir</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Computational Linguist</strong></td>
+                    <td>United States Intelligence Community</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Built enterprise solutions for Arabic/Persian name matching and data enrichment</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Staff Member</strong></td>
+                    <td>Office of Congressman Rob Portman</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Early career position</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Political Affairs Officer</strong></td>
+                    <td>Embassy of Afghanistan</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Worked in Washington D.C. following installation of Hamid Karzai&#39;s transitional government</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Co-Founder</strong></td>
+                    <td>Sol</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Next generation wearable e-reader company</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Co-Founder</strong></td>
+                    <td>Varda Space Industries</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">—</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Co-Founder</strong></td>
+                    <td>Valinor Enterprises</td>
+                    <td style="white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:11px">
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">—</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+
+        <!-- Education -->
+        <div class="sub-label">Education</div>
+        
+        <p class="empty">No education records found.</p>
+        
+
+        <!-- Patents -->
+        
+
+        <!-- Publications -->
+        
+
+    </div>
+</div>
+
+
+<!-- ===== NEWS TABLE ===== -->
+
+<div class="section">
+    <div class="section-head">
+        <h2>News &amp; Media Coverage</h2>
+        <span class="tag">7 articles</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr><th style="width:40%">Headline</th><th>Summary</th><th>Sentiment</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Anduril CEO Palmer Luckey says the defense tech company will &#39;definitely&#39; go public</strong>
+                        
+                        <br><span style="font-family:'Inter',sans-serif; font-size:10px; color:var(--text-muted)">CNBC &middot; June 10, 2025</span>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Defense tech startup Anduril Industries will go public, founder and CEO Palmer Luckey confirmed. He stated the company is running to be shaped like a publicly traded company and there isn&#39;t a path to win significant trillion-dollar defense contracts without going public.</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Inside Anduril: Exclusive HQ Tour w/ Palmer Luckey, Brian Schimpf, Matt Grimm &amp; Trae Stephens</strong>
+                        
+                        <br><span style="font-family:'Inter',sans-serif; font-size:10px; color:var(--text-muted)">Sourcery &middot; December 16, 2025</span>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">A rare behind-the-scenes walking tour and sit-down interview inside Anduril Industries headquarters with the founding team, showcasing R&amp;D labs, machine shop, test environments, and discussing modern defense technology development.</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Anduril Industries: Rewriting the defence industrial base at a $30.5 Billion Valuation</strong>
+                        
+                        <br><span style="font-family:'Inter',sans-serif; font-size:10px; color:var(--text-muted)">Investor Insights &middot; January 23, 2026</span>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Anduril Industries doubled its revenue to approximately $1 billion in 2024 and secured a $2.5 billion Series G funding round in June 2025, valuing the company at $30.5 billion. The company has evolved from a border surveillance startup into America&#39;s most valuable private defence technology company.</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>US ready for mass drone production as drone warfare rapidly evolves, Anduril&#39;s Stephens says</strong>
+                        
+                        <br><span style="font-family:'Inter',sans-serif; font-size:10px; color:var(--text-muted)">Fox News</span>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">Anduril Executive Chairman and co-founder Trae Stephens detailed the shift in military strategy towards mass-produced, low-cost autonomous drones and AI-driven systems, highlighting a paradigm shift in warfare.</td>
+                    <td>
+                        
+                        <span class="badge badge-neutral">neutral</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Anduril&#39;s Palmer Luckey teases a &#39;Star Trek&#39;-like future for America</strong>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">—</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Full Interview: Anduril CEO Brian Schimpf on $1B+ Revenue &amp; Still Doubling</strong>
+                        
+                        <br><span style="font-family:'Inter',sans-serif; font-size:10px; color:var(--text-muted)">Sourcery &middot; December 16, 2025</span>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">—</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Palmer Luckey, who founded the defense tech start-up Anduril, has become the It Guy as President Trump aims to modernize the U.S. military</strong>
+                        
+                    </td>
+                    <td style="font-size:11.5px; color:var(--text-secondary)">—</td>
+                    <td>
+                        
+                        <span class="badge badge-positive">positive</span>
+                        
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- ===== PATENTS (Company-level) ===== -->
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<div class="section">
+    <div class="section-head">
+        <h2>Patents &amp; IP</h2>
+        <span class="tag">12 patents</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Patent No.</th><th>Date</th><th>Entity</th><th>Co-Inventors</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>AUTO-FOCUS TRACKING FOR REMOTE FLYING TARGETS</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">11611707</td>
+                    <td>Mar 21, 2023</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Brian Camacho Marcin, Calvin Hareng Michael, Corey Hass Martin, Forrest Iandola Nelson, Gokul Subramanian Ganesh, Nadav Ben-Haim, Adnan Esmail, Kevin Christensen Michael</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Optical sensing system and stabilization technology for machine-controllable vehicles</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">7400950</td>
+                    <td>—</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Modular system for detecting, tracking, and transmitting to identified objects</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">11916279</td>
+                    <td>2024-02-27</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Foldable propeller blade with locking mechanism</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">11958588</td>
+                    <td>2024-04-16</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Modular system for detecting, tracking, and transmitting to identified objects</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">12255404</td>
+                    <td>2025-03-18</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Detecting, tracking, and transmitting to identified objects using models in a modular system</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">12455364</td>
+                    <td>2025-10-28</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Modular system for detecting, tracking, and transmitting to identified objects</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">12463356</td>
+                    <td>2025-11-04</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">—</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>lattice mesh</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td>—</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Abhay Venkatesh, Brian W. Schimpf, Elston ToChip, Jared Newman, Joshua John Bennett, Nikhil Reddy, Samuel R. Elie</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Method for storing messages in a backfill database</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td>2024-10-10</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Jared Newman, Ryan Brown, Brian W. Schimpf, Palmer F. Luckey, Julian Hammerstein, Travis M. Whitaker, Jason Levin, Joseph Chen</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>System for annotated representation with parameters pertaining to geographic location</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td>2021-09-17</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Abhay Venkatesh, Brian W. Schimpf, Elston ToChip, Jared Newman, Joshua John Bennett, Nikhil Reddy, Samuel R. Elie</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Aggregating event indicators</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td>—</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Brian C. Schimpf, Edith H. Stern, Robert C. Weir, Barry E. Willner</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Technology related to autonomous systems</strong></td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:11px">—</td>
+                    <td>2019-01-15</td>
+                    <td>Anduril Industries</td>
+                    <td style="font-size:11px">Palmer F. Luckey, Julian Hammerstein, Joseph Chen</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank">link</a></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- ===== PROVENANCE LOG ===== -->
+
+<div class="section">
+    <div class="section-head">
+        <h2>Provenance Log</h2>
+        <span class="tag">61 records</span>
+    </div>
+    <div class="section-body" style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr><th>Facet</th><th>Type</th><th>Entity</th><th>Category</th><th>Confidence</th><th>Method</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>sec</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>sec_filing</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.sec.gov/Archives/edgar/data/1878888/0001878888-21-000001-index.htm" target="_blank" style="font-size:11px">https://www.sec.gov/Archives/edgar/data/1878888...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>education</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>background</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Trae Stephens</td>
+                    <td>role</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.bloomberg.com/profile/person/20051325" target="_blank" style="font-size:11px">https://www.bloomberg.com/profile/person/20051325</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Palmer Luckey</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>academic</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">person</td>
+                    <td>Brian Schimpf</td>
+                    <td>publication</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://scispace.com/pdf/artificial-intelligence-illegalised-mobility-and-lucrative-3tqh0bbu.pdf" target="_blank" style="font-size:11px">https://scispace.com/pdf/artificial-intelligenc...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>patents</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>patent</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://patents.justia.com/assignee/anduril-industries-inc" target="_blank" style="font-size:11px">https://patents.justia.com/assignee/anduril-ind...</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>funding</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>funding_round</td>
+                    <td>
+                        
+                        <span class="badge conf-med">50%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.texau.com/profiles/anduril-industries" target="_blank" style="font-size:11px">https://www.texau.com/profiles/anduril-industries</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+                <tr>
+                    <td><strong>news</strong></td>
+                    <td style="font-family:'Inter',sans-serif; font-size:9px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px; font-weight:600">company</td>
+                    <td>Anduril Industries</td>
+                    <td>news_article</td>
+                    <td>
+                        
+                        <span class="badge conf-med">40%</span>
+                    </td>
+                    <td style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-muted)">tavily_summary</td>
+                    <td><a href="https://www.instagram.com/p/DU31GVekaJH/" target="_blank" style="font-size:11px">https://www.instagram.com/p/DU31GVekaJH/</a></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    <strong>HumInt Labs</strong> — Due Diligence Intelligence Report<br>
+    61 findings across 6 facets
+     | 207.1s<br>
+    <span class="disclaimer">Machine-generated report &mdash; all findings should be independently verified</span>
+</div>
+
+</body>
+</html>

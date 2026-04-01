@@ -1,12 +1,15 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings
+
+_env_file = Path(__file__).resolve().parent.parent.parent / ".env"
 
 
 class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://hmint:hmintpassword@localhost:5432/hmint"
     anthropic_api_key: str = ""
     tavily_api_key: str = ""
-    default_llm_model: str = "anthropic/claude-opus-4-20250514"
-    fallback_llm_model: str = "anthropic/claude-sonnet-4-20250514"
+    default_llm_model: str = "anthropic/claude-sonnet-4-20250514"
+    fallback_llm_model: str = "anthropic/claude-haiku-3-5-20241022"
 
     # Search
     search_depth: str = "advanced"
@@ -29,7 +32,7 @@ class Settings(BaseSettings):
     cross_facet_confidence_boost: float = 0.15
     min_confidence_threshold: float = 0.2
 
-    model_config = {"env_file": ".env", "extra": "ignore"}
+    model_config = {"env_file": str(_env_file), "extra": "ignore"}
 
 
 settings = Settings()

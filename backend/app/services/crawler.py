@@ -1,5 +1,13 @@
 import asyncio
 import logging
+import sys
+
+# Fix Crawl4AI Unicode logging crash on Windows (cp1252 can't encode → ✓ ✗ icons)
+# See: https://github.com/unclecode/crawl4ai/issues/1196
+if sys.platform == "win32":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
 
 logger = logging.getLogger(__name__)
 
