@@ -8,32 +8,48 @@ from app.facets.academic import AcademicFacet
 from app.facets.patents import PatentsFacet
 from app.facets.funding import FundingFacet
 from app.facets.news import NewsFacet
+from app.facets.base import BaseFacet
+from app.services.query_engine import QueryStrategy, QueryEngine
+from app.services.merger import FindingMerger
 from app.schemas.findings import (
     SECFilingExtraction, RoleExtraction, EducationExtraction,
     PublicationExtraction, PatentExtraction, FundingRoundExtraction, NewsExtraction,
     FindingCreate,
 )
-from app.facets.base import BaseFacet
-from app.services.query_engine import QueryStrategy, QueryEngine
+
+
+def _make_facet(facet_cls, extractor_return, query_engine_results=None):
+    """Helper to build a facet with mocked services."""
+    query_engine = AsyncMock(spec=QueryEngine)
+    query_engine.run = AsyncMock(return_value=query_engine_results or [
+        {"url": "https://example.com/page", "title": "Test", "content": "test content", "_source_query": "test query"},
+    ])
+    crawler = AsyncMock()
+    crawler.crawl_many = AsyncMock(return_value=["# Page content\nSome crawled text."])
+    extractor = AsyncMock()
+    extractor.extract = AsyncMock(return_value=extractor_return)
+
+    facet = facet_cls(crawler=crawler, extractor=extractor, query_engine=query_engine)
+    return facet
+
+
+@pytest.mark.asyncio
+async def test_sec_facet_has_strategies():
+    facet = SECFacet()
+    strategies = facet.query_strategies()
+    assert len(strategies) == 5
+    p1 = [s for s in strategies if s.priority == 1]
+    assert len(p1) >= 1
 
 
 @pytest.mark.asyncio
 async def test_sec_facet_produces_findings():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"title": "Form D - Acme", "url": "https://sec.gov/acme", "content": "Acme Corp filed Form D"},
-    ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["# Form D\nIssuer: Acme\nCIK: 0001234567"])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(return_value=SECFilingExtraction(
-        cik="0001234567", officers=["John Doe"], offering_amount=2_000_000, exemption_type="506(b)", investor_count=12,
+    facet = _make_facet(SECFacet, SECFilingExtraction(
+        cik="0001234567", officers=["John Doe"], offering_amount=2_000_000,
+        exemption_type="506(b)", investor_count=12, confidence=0.85,
     ))
-
     progress_calls = []
-    async def on_progress(facet, status): progress_calls.append((facet, status))
-
-    facet = SECFacet(search=search, crawler=crawler, extractor=extractor)
+    async def on_progress(f, s): progress_calls.append((f, s))
     findings = await facet.run("Acme Corp", ["John Doe"], on_progress)
     assert len(findings) >= 1
     assert findings[0].facet == "sec"
@@ -43,27 +59,20 @@ async def test_sec_facet_produces_findings():
 
 @pytest.mark.asyncio
 async def test_sec_facet_returns_empty_on_no_results():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[])
-    facet = SECFacet(search=search, crawler=AsyncMock(), extractor=AsyncMock())
+    query_engine = AsyncMock(spec=QueryEngine)
+    query_engine.run = AsyncMock(return_value=[])
+    facet = SECFacet(query_engine=query_engine)
     findings = await facet.run("Unknown Corp", [], AsyncMock())
     assert findings == []
 
 
 @pytest.mark.asyncio
 async def test_background_facet():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"url": "https://bio.com/jd", "content": "John Doe is CEO of Acme since 2020. MIT."},
+    facet = _make_facet(BackgroundFacet, None)
+    facet.extractor.extract = AsyncMock(side_effect=[
+        [RoleExtraction(title="CEO", company="Acme Corp", start_year=2020, confidence=0.9)],
+        [EducationExtraction(institution="MIT", degree="BS", field="CS", year=2015, confidence=0.8)],
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["John Doe CEO of Acme Corp since 2020. MIT BS CS 2015."])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(side_effect=[
-        [RoleExtraction(title="CEO", company="Acme Corp", start_year=2020)],
-        [EducationExtraction(institution="MIT", degree="BS", field="CS", year=2015)],
-    ])
-    facet = BackgroundFacet(search=search, crawler=crawler, extractor=extractor)
     findings = await facet.run("Acme Corp", ["John Doe"], AsyncMock())
     assert len(findings) == 2
     assert findings[0].category == "role"
@@ -72,17 +81,9 @@ async def test_background_facet():
 
 @pytest.mark.asyncio
 async def test_academic_facet():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"url": "https://scholar.com/jd", "content": "John Doe published in Nature 2023."},
+    facet = _make_facet(AcademicFacet, [
+        PublicationExtraction(title="AI Paper", journal="Nature", year=2023, citations=50, confidence=0.75),
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["John Doe. Nature 2023. Cited 50 times."])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(return_value=[
-        PublicationExtraction(title="AI Paper", journal="Nature", year=2023, citations=50),
-    ])
-    facet = AcademicFacet(search=search, crawler=crawler, extractor=extractor)
     findings = await facet.run("Acme", ["John Doe"], AsyncMock())
     assert len(findings) == 1
     assert findings[0].category == "publication"
@@ -90,17 +91,9 @@ async def test_academic_facet():
 
 @pytest.mark.asyncio
 async def test_patents_facet():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"url": "https://patents.com/p1", "content": "Patent US1234567 by John Doe."},
+    facet = _make_facet(PatentsFacet, [
+        PatentExtraction(title="Widget Optimizer", patent_number="US1234567", confidence=0.8),
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["Patent US1234567: Widget Optimizer"])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(return_value=[
-        PatentExtraction(title="Widget Optimizer", patent_number="US1234567"),
-    ])
-    facet = PatentsFacet(search=search, crawler=crawler, extractor=extractor)
     findings = await facet.run("Acme", ["John Doe"], AsyncMock())
     assert len(findings) == 1
     assert findings[0].category == "patent"
@@ -108,17 +101,9 @@ async def test_patents_facet():
 
 @pytest.mark.asyncio
 async def test_funding_facet():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"url": "https://tc.com/acme", "content": "Acme raised $2M seed round."},
+    facet = _make_facet(FundingFacet, [
+        FundingRoundExtraction(round_type="Seed", amount_usd=2_000_000, investors=["VC Partners"], confidence=0.9),
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["Acme Corp raised $2M from VC Partners."])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(return_value=[
-        FundingRoundExtraction(round_type="Seed", amount_usd=2_000_000, investors=["VC Partners"]),
-    ])
-    facet = FundingFacet(search=search, crawler=crawler, extractor=extractor)
     findings = await facet.run("Acme Corp", [], AsyncMock())
     assert len(findings) == 1
     assert findings[0].category == "funding_round"
@@ -126,57 +111,20 @@ async def test_funding_facet():
 
 @pytest.mark.asyncio
 async def test_news_facet():
-    search = AsyncMock()
-    search.search = AsyncMock(return_value=[
-        {"url": "https://news.com/acme", "content": "Acme Corp launches new product."},
+    facet = _make_facet(NewsFacet, [
+        NewsExtraction(headline="Acme launches widget platform", sentiment="positive", confidence=0.7),
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["Acme Corp launched its widget platform today."])
-    extractor = AsyncMock()
-    extractor.extract = AsyncMock(return_value=[
-        NewsExtraction(headline="Acme launches widget platform", sentiment="positive"),
-    ])
-    facet = NewsFacet(search=search, crawler=crawler, extractor=extractor)
     findings = await facet.run("Acme Corp", ["John Doe"], AsyncMock())
     assert len(findings) == 1
     assert findings[0].category == "news_article"
 
 
-class StubFacet(BaseFacet):
-    name = "stub"
-
-    def query_strategies(self) -> list[QueryStrategy]:
-        return [
-            QueryStrategy(template='"{company}" test query', priority=1),
-        ]
-
-    async def _extract_page(self, content, company, persons, source_url, source_query):
-        return [FindingCreate(
-            entity_type="company", entity_name=company, facet="stub",
-            category="test", content={"data": "extracted"},
-            source_url=source_url, source_query=source_query,
-            confidence=0.8, extraction_method="crawl4ai_llm",
-        )]
-
-
 @pytest.mark.asyncio
-async def test_base_facet_new_pipeline():
-    query_engine = AsyncMock()
-    query_engine.run = AsyncMock(return_value=[
-        {"url": "https://a.com", "title": "A", "content": "page A content", "_source_query": "test query"},
-        {"url": "https://b.com", "title": "B", "content": "page B content", "_source_query": "test query"},
+async def test_findings_have_provenance():
+    facet = _make_facet(FundingFacet, [
+        FundingRoundExtraction(round_type="Seed", amount_usd=2_000_000, confidence=0.9),
     ])
-    crawler = AsyncMock()
-    crawler.crawl_many = AsyncMock(return_value=["page A markdown", "page B markdown"])
-
-    progress_calls = []
-    async def on_progress(facet, status): progress_calls.append((facet, status))
-
-    facet = StubFacet(crawler=crawler)
-    facet.query_engine = query_engine
-    semaphore = asyncio.Semaphore(10)
-    findings = await facet.run("Acme Corp", ["John Doe"], on_progress, extraction_semaphore=semaphore)
-
-    assert len(findings) >= 1
-    assert "searching" in [s for _, s in progress_calls]
-    assert "done" in [s for _, s in progress_calls]
+    findings = await facet.run("Acme", [], AsyncMock())
+    assert findings[0].source_url is not None
+    assert findings[0].provenance_chain is not None
+    assert len(findings[0].provenance_chain) >= 1

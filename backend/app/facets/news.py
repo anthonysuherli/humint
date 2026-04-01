@@ -1,33 +1,41 @@
 from app.facets.base import BaseFacet
 from app.schemas.findings import FindingCreate, NewsExtraction
+from app.services.query_engine import QueryStrategy
 
 
 class NewsFacet(BaseFacet):
     name = "news"
 
-    async def _search(self, company: str, persons: list[str]) -> list[dict]:
-        person_str = " OR ".join(f'"{p}"' for p in persons)
-        return await self.search.search(f'"{company}" {person_str} news recent')
+    def query_strategies(self) -> list[QueryStrategy]:
+        return [
+            QueryStrategy(template='"{company}" news announcement recent', priority=1),
+            QueryStrategy(template='"{company}" "{person}" news', priority=1),
+            QueryStrategy(template='"{company}" press release launch', priority=2),
+            QueryStrategy(template='"{company}" controversy lawsuit regulatory investigation', priority=2),
+            QueryStrategy(template='"{company}" acquisition partnership deal', priority=3),
+        ]
 
-    async def _extract(self, company, persons, search_results, pages) -> list[FindingCreate]:
-        content = "\n\n---\n\n".join(pages) if pages else "\n".join(
-            r.get("content", "") for r in search_results
-        )
+    async def _extract_page(self, content, company, persons, source_url, source_query) -> list[FindingCreate]:
         if not content.strip():
             return []
 
         news_items = await self.extractor.extract(
             content=content,
             response_model=list[NewsExtraction],
-            prompt=f"Extract news articles mentioning '{company}' or {persons}. Include headline, summary, source, date, and sentiment (positive/neutral/negative).",
+            prompt=(
+                f"Extract news articles mentioning '{company}' or {persons}. "
+                "Include headline, summary, source, date, and sentiment (positive/neutral/negative). "
+                "Rate your confidence from 0.0 to 1.0 in the 'confidence' field for each item."
+            ),
         )
         findings = []
         for item in (news_items if isinstance(news_items, list) else []):
+            confidence = item.confidence if item.confidence is not None else 0.6
             findings.append(FindingCreate(
                 entity_type="company", entity_name=company, facet="news",
-                category="news_article", content=item.model_dump(exclude_none=True),
-                source_url=search_results[0].get("url", "") if search_results else "",
-                confidence=0.6 if pages else 0.4,
-                extraction_method="crawl4ai_llm" if pages else "tavily_summary",
+                category="news_article", content=item.model_dump(exclude_none=True, exclude={"confidence"}),
+                source_url=source_url, source_query=source_query,
+                confidence=confidence, extraction_method="crawl4ai_llm",
+                provenance_chain=[{"url": source_url, "query": source_query}],
             ))
         return findings
