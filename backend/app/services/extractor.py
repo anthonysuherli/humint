@@ -45,7 +45,7 @@ class ExtractorService:
             response_model=response_model,
             messages=[
                 {"role": "system", "content": prompt},
-                {"role": "user", "content": content[:15000]},
+                {"role": "user", "content": content[:50000]},
             ],
             max_retries=2,
         )

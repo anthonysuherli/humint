@@ -6,230 +6,199 @@
     <title>Due Diligence Report — {{ inv.company_name }}</title>
     <style>
         :root {
-            --primary: #1a2332;
-            --primary-light: #2d3e50;
-            --accent: #3b82f6;
-            --accent-dark: #2563eb;
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
             --success: #059669;
             --warning: #d97706;
             --danger: #dc2626;
-            --neutral: #6b7280;
-            --bg: #f8fafc;
+            --bg: #f1f5f9;
             --card-bg: #ffffff;
             --border: #e2e8f0;
-            --text: #1e293b;
-            --text-muted: #64748b;
+            --border-light: #f1f5f9;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
-            font-size: 14px;
+            line-height: 1.5;
+            font-size: 13px;
         }
 
+        /* === HEADER === */
         .header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a5f 100%);
             color: #fff;
-            padding: 40px 48px;
+            padding: 32px 40px;
+            position: relative;
         }
-
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #60a5fa, var(--accent));
+        }
+        .header-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #60a5fa;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
         .header-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
         }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .header-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: rgba(255,255,255,0.6);
-            margin-bottom: 4px;
-        }
-
-        .header-meta {
+        .header h1 { font-size: 24px; font-weight: 700; }
+        .header-stats {
             display: flex;
-            gap: 32px;
+            gap: 28px;
             margin-top: 16px;
         }
+        .stat { text-align: center; }
+        .stat-value { font-size: 22px; font-weight: 700; }
+        .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
 
-        .header-stat {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header-stat .value {
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .header-stat .label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: rgba(255,255,255,0.6);
-        }
-
+        /* === BADGES === */
         .badge {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
-
         .badge-complete { background: var(--success); color: #fff; }
-        .badge-pending { background: var(--warning); color: #fff; }
         .badge-failed { background: var(--danger); color: #fff; }
+        .badge-pending { background: var(--warning); color: #fff; }
         .badge-positive { background: #d1fae5; color: #065f46; }
         .badge-negative { background: #fee2e2; color: #991b1b; }
-        .badge-neutral { background: #f1f5f9; color: #475569; }
-        .badge-high { background: #d1fae5; color: #065f46; }
-        .badge-medium { background: #fef3c7; color: #92400e; }
-        .badge-low { background: #fee2e2; color: #991b1b; }
+        .badge-neutral { background: #e2e8f0; color: #475569; }
+        .conf-high { background: #d1fae5; color: #065f46; }
+        .conf-med { background: #fef3c7; color: #92400e; }
+        .conf-low { background: #fee2e2; color: #991b1b; }
 
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 32px 24px;
-        }
+        /* === LAYOUT === */
+        .container { max-width: 1080px; margin: 0 auto; padding: 24px; }
 
         .section {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             overflow: hidden;
         }
-
-        .section-header {
-            padding: 16px 24px;
-            border-bottom: 1px solid var(--border);
+        .section-head {
+            padding: 12px 20px;
             background: #f8fafc;
-        }
-
-        .section-header h2 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .section-header .subtitle {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .section-body {
-            padding: 20px 24px;
-        }
-
-        /* Gap Warnings */
-        .gap-warnings {
-            background: #fffbeb;
-            border: 1px solid #fbbf24;
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 24px;
-        }
-
-        .gap-warnings h3 {
-            font-size: 13px;
-            font-weight: 600;
-            color: #92400e;
-            margin-bottom: 8px;
-        }
-
-        .gap-warnings ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .gap-warnings li {
-            background: #fef3c7;
-            color: #78350f;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 10px 16px;
             border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        th {
-            font-weight: 600;
-            color: var(--text-muted);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: #f8fafc;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .profile-table th {
-            width: 180px;
-            background: none;
-            text-transform: none;
-            font-size: 13px;
-            letter-spacing: 0;
-            color: var(--text-muted);
-            vertical-align: top;
-        }
-
-        .profile-table td {
-            font-weight: 500;
-        }
-
-        /* Person Section */
-        .person-section {
-            margin-bottom: 24px;
-        }
-
-        .person-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px 24px;
-            border-bottom: 1px solid var(--border);
-            background: #f8fafc;
+            justify-content: space-between;
+        }
+        .section-head h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .section-head .tag {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-body { padding: 0; }
+        .section-body.padded { padding: 16px 20px; }
+
+        /* === GAP WARNING === */
+        .gap-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .gap-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+        .gap-box .gap-label { font-size: 12px; font-weight: 600; color: #92400e; }
+        .gap-box .gap-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+        .gap-chip {
+            background: #fef3c7;
+            color: #78350f;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: capitalize;
         }
 
-        .person-avatar {
-            width: 40px;
-            height: 40px;
+        /* === TABLES === */
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 8px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 12px;
+        }
+        th {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            background: #fafbfc;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        /* Key-value table */
+        .kv-table th {
+            width: 160px;
+            background: none;
+            text-transform: none;
+            font-size: 12px;
+            letter-spacing: 0;
+            color: var(--text-secondary);
+            font-weight: 500;
+            vertical-align: top;
+        }
+        .kv-table td { font-weight: 600; color: var(--text); }
+
+        /* === TWO-COL GRID === */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* === PERSON === */
+        .person-bar {
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background: var(--accent);
             color: #fff;
@@ -237,177 +206,52 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 16px;
-        }
-
-        .person-name {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .subsection-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin: 16px 0 10px 0;
-        }
-
-        .subsection-title:first-child {
-            margin-top: 0;
-        }
-
-        .timeline-item {
-            display: flex;
-            gap: 12px;
-            padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .timeline-item:last-child {
-            border-bottom: none;
-        }
-
-        .timeline-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            margin-top: 7px;
+            font-size: 14px;
             flex-shrink: 0;
         }
+        .person-bar h2 { font-size: 15px; font-weight: 700; color: var(--primary); }
 
-        .timeline-content {
-            flex: 1;
-        }
-
-        .timeline-title {
-            font-weight: 600;
-            font-size: 13px;
-        }
-
-        .timeline-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* News Cards */
-        .news-item {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .news-item:last-child {
-            border-bottom: none;
-        }
-
-        .news-headline {
-            font-weight: 600;
-            font-size: 13px;
-            margin-bottom: 4px;
-        }
-
-        .news-summary {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .news-meta {
-            display: flex;
-            gap: 12px;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        /* Source links */
-        a {
+        .sub-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             color: var(--accent);
-            text-decoration: none;
+            padding: 10px 16px 4px;
+            background: var(--card-bg);
         }
 
-        a:hover {
-            text-decoration: underline;
-        }
+        .empty { color: var(--text-muted); font-style: italic; padding: 8px 16px 12px; font-size: 12px; }
 
-        .source-link {
-            font-size: 11px;
-            color: var(--accent);
-            word-break: break-all;
-        }
+        /* === LINKS === */
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
-        /* Confidence badges */
-        .confidence {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        /* Footer */
+        /* === FOOTER === */
         .footer {
             text-align: center;
-            padding: 24px;
+            padding: 20px;
             color: var(--text-muted);
-            font-size: 11px;
-            border-top: 1px solid var(--border);
-            margin-top: 32px;
+            font-size: 10px;
+            margin-top: 16px;
         }
+        .footer strong { color: var(--text-secondary); }
 
-        .footer strong {
-            color: var(--text);
-        }
-
-        .empty-state {
-            color: var(--text-muted);
-            font-size: 13px;
-            font-style: italic;
-            padding: 8px 0;
-        }
-
-        /* Print styles */
+        /* === PRINT === */
         @media print {
-            body {
-                background: #fff;
-                font-size: 11px;
+            body { background: #fff; font-size: 11px; }
+            .header { padding: 20px 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container { padding: 12px 0; }
+            .section { break-inside: avoid; }
+            .badge, .conf-high, .conf-med, .conf-low, .badge-positive, .badge-negative, .badge-neutral {
+                -webkit-print-color-adjust: exact; print-color-adjust: exact;
             }
+        }
 
-            .header {
-                background: var(--primary) !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                padding: 24px 32px;
-            }
-
-            .container {
-                padding: 16px 0;
-            }
-
-            .section {
-                break-inside: avoid;
-                border: 1px solid #ccc;
-                margin-bottom: 16px;
-            }
-
-            .gap-warnings {
-                break-inside: avoid;
-            }
-
-            .badge, .confidence {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            a {
-                color: var(--text);
-            }
-
-            .footer {
-                font-size: 9px;
-            }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header { padding: 20px; }
+            .container { padding: 12px; }
         }
     </style>
 </head>
@@ -418,29 +262,27 @@
     <div class="header-label">Due Diligence Dossier</div>
     <div class="header-top">
         <h1>{{ inv.company_name }}</h1>
-        <span class="badge {% if inv.status == 'complete' %}badge-complete{% elif inv.status == 'failed' %}badge-failed{% else %}badge-pending{% endif %}">
-            {{ inv.status }}
-        </span>
+        <span class="badge {% if inv.status == 'complete' %}badge-complete{% elif inv.status == 'failed' %}badge-failed{% else %}badge-pending{% endif %}">{{ inv.status }}</span>
     </div>
-    <div class="header-meta">
-        <div class="header-stat">
-            <span class="value">{{ inv.findings | length }}</span>
-            <span class="label">Findings</span>
+    <div class="header-stats">
+        <div class="stat">
+            <div class="stat-value">{{ inv.findings | length }}</div>
+            <div class="stat-label">Findings</div>
         </div>
-        <div class="header-stat">
-            <span class="value">{{ inv.persons | length }}</span>
-            <span class="label">Persons Profiled</span>
+        <div class="stat">
+            <div class="stat-value">{{ inv.persons | length }}</div>
+            <div class="stat-label">Persons</div>
         </div>
         {% if inv.metadata and inv.metadata.facets_completed %}
-        <div class="header-stat">
-            <span class="value">{{ inv.metadata.facets_completed | length }}</span>
-            <span class="label">Facets Completed</span>
+        <div class="stat">
+            <div class="stat-value">{{ inv.metadata.facets_completed | length }}/6</div>
+            <div class="stat-label">Facets</div>
         </div>
         {% endif %}
         {% if inv.metadata and inv.metadata.duration_seconds is defined %}
-        <div class="header-stat">
-            <span class="value">{{ inv.metadata.duration_seconds }}s</span>
-            <span class="label">Duration</span>
+        <div class="stat">
+            <div class="stat-value">{{ inv.metadata.duration_seconds }}s</div>
+            <div class="stat-label">Duration</div>
         </div>
         {% endif %}
     </div>
@@ -448,67 +290,60 @@
 
 <div class="container">
 
-    <!-- ===== GAP WARNINGS ===== -->
-    {% if inv.metadata and inv.metadata.facets_empty and inv.metadata.facets_empty | length > 0 %}
-    <div class="gap-warnings">
-        <h3>Data Gap Warning</h3>
-        <p style="font-size: 12px; color: #92400e; margin-bottom: 10px;">
-            The following intelligence facets returned no data. Results may be incomplete.
-        </p>
-        <ul>
+<!-- ===== GAP WARNINGS ===== -->
+{% if inv.metadata and inv.metadata.facets_empty and inv.metadata.facets_empty | length > 0 %}
+<div class="gap-box">
+    <span class="icon">&#9888;</span>
+    <div>
+        <div class="gap-label">Data Gaps Detected</div>
+        <div class="gap-chips">
             {% for facet in inv.metadata.facets_empty %}
-            <li>{{ facet }}</li>
+            <span class="gap-chip">{{ facet }}</span>
             {% endfor %}
-        </ul>
+        </div>
     </div>
-    {% endif %}
+</div>
+{% endif %}
 
-    <!-- ===== COMPANY PROFILE ===== -->
+<!-- ===== COMPANY PROFILE + SEC FILING (side by side) ===== -->
+{% if inv.company %}
+<div class="grid-2">
     <div class="section">
-        <div class="section-header">
-            <h2>Company Profile</h2>
-            <div class="subtitle">Aggregated from SEC filings, corporate registrations, and funding databases</div>
+        <div class="section-head">
+            <h2>Company Overview</h2>
+            <span class="tag">Corporate Registry</span>
         </div>
         <div class="section-body">
-            {% if inv.company %}
-            <table class="profile-table">
+            <table class="kv-table">
                 {% if inv.company.legal_name is defined and inv.company.legal_name %}
                 <tr><th>Legal Name</th><td>{{ inv.company.legal_name }}</td></tr>
                 {% endif %}
                 {% if inv.company.state is defined and inv.company.state %}
-                <tr><th>State / Jurisdiction</th><td>{{ inv.company.state }}</td></tr>
+                <tr><th>Jurisdiction</th><td>{{ inv.company.state }}</td></tr>
                 {% endif %}
                 {% if inv.company.business_type is defined and inv.company.business_type %}
-                <tr><th>Business Type</th><td>{{ inv.company.business_type }}</td></tr>
+                <tr><th>Entity Type</th><td>{{ inv.company.business_type }}</td></tr>
                 {% endif %}
+                {% if inv.company.registration_status is defined and inv.company.registration_status %}
+                <tr><th>Status</th><td>{{ inv.company.registration_status }}</td></tr>
+                {% endif %}
+                {% if inv.company.formation_date is defined and inv.company.formation_date %}
+                <tr><th>Formed</th><td>{{ inv.company.formation_date }}</td></tr>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-head">
+            <h2>SEC Filings</h2>
+            <span class="tag">EDGAR</span>
+        </div>
+        <div class="section-body">
+            <table class="kv-table">
                 {% if inv.company.cik is defined and inv.company.cik %}
-                <tr><th>SEC CIK</th><td>{{ inv.company.cik }}</td></tr>
+                <tr><th>CIK</th><td>{{ inv.company.cik }}</td></tr>
                 {% elif inv.company.sec_cik is defined and inv.company.sec_cik %}
-                <tr><th>SEC CIK</th><td>{{ inv.company.sec_cik }}</td></tr>
-                {% endif %}
-                {% if inv.company.offering_amount is defined and inv.company.offering_amount %}
-                <tr><th>Offering Amount</th><td>${{ "{:,.0f}".format(inv.company.offering_amount) }}</td></tr>
-                {% endif %}
-                {% if inv.company.exemption_type is defined and inv.company.exemption_type %}
-                <tr><th>Exemption Type</th><td>{{ inv.company.exemption_type }}</td></tr>
-                {% endif %}
-                {% if inv.company.funding_total is defined and inv.company.funding_total %}
-                <tr><th>Total Funding</th><td>${{ "{:,.0f}".format(inv.company.funding_total) }}</td></tr>
-                {% endif %}
-                {% if inv.company.latest_round is defined and inv.company.latest_round %}
-                <tr><th>Latest Round</th><td>{{ inv.company.latest_round }}</td></tr>
-                {% endif %}
-                {% if inv.company.investors is defined and inv.company.investors %}
-                <tr><th>Investors</th><td>{{ inv.company.investors | join(", ") }}</td></tr>
-                {% endif %}
-                {% if inv.company.round_type is defined and inv.company.round_type %}
-                <tr><th>Round Type</th><td>{{ inv.company.round_type }}</td></tr>
-                {% endif %}
-                {% if inv.company.amount_usd is defined and inv.company.amount_usd %}
-                <tr><th>Funding Amount</th><td>${{ "{:,.0f}".format(inv.company.amount_usd) }}</td></tr>
-                {% endif %}
-                {% if inv.company.investor_count is defined and inv.company.investor_count %}
-                <tr><th>Investor Count</th><td>{{ inv.company.investor_count }}</td></tr>
+                <tr><th>CIK</th><td>{{ inv.company.sec_cik }}</td></tr>
                 {% endif %}
                 {% if inv.company.form_type is defined and inv.company.form_type %}
                 <tr><th>Form Type</th><td>{{ inv.company.form_type }}</td></tr>
@@ -516,203 +351,271 @@
                 {% if inv.company.filing_date is defined and inv.company.filing_date %}
                 <tr><th>Filing Date</th><td>{{ inv.company.filing_date }}</td></tr>
                 {% endif %}
-            </table>
-            {% else %}
-            <p class="empty-state">No company data collected.</p>
-            {% endif %}
-        </div>
-    </div>
-
-    <!-- ===== PERSONS ===== -->
-    {% for person in inv.persons %}
-    <div class="section person-section">
-        <div class="person-header">
-            <div class="person-avatar">{{ person.full_name[0] | upper }}</div>
-            <div class="person-name">{{ person.full_name }}</div>
-        </div>
-        <div class="section-body">
-
-            <!-- Career History -->
-            <div class="subsection-title">Career History</div>
-            {% if person.roles and person.roles | length > 0 %}
-            {% for role in person.roles %}
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-title">{{ role.title if role.title is defined else "Unknown Role" }}{% if role.company is defined and role.company %} — {{ role.company }}{% endif %}</div>
-                    <div class="timeline-sub">
-                        {% if role.start_year is defined and role.start_year %}{{ role.start_year }}{% endif %}{% if role.end_year is defined and role.end_year %} – {{ role.end_year }}{% elif role.start_year is defined and role.start_year %} – Present{% endif %}
-                        {% if role.description is defined and role.description %}<br>{{ role.description }}{% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-            {% else %}
-            <p class="empty-state">No career history found.</p>
-            {% endif %}
-
-            <!-- Education -->
-            <div class="subsection-title">Education</div>
-            {% if person.education and person.education | length > 0 %}
-            {% for edu in person.education %}
-            <div class="timeline-item">
-                <div class="timeline-dot" style="background: var(--success);"></div>
-                <div class="timeline-content">
-                    <div class="timeline-title">{{ edu.institution if edu.institution is defined else "Unknown Institution" }}</div>
-                    <div class="timeline-sub">
-                        {% if edu.degree is defined and edu.degree %}{{ edu.degree }}{% endif %}{% if edu.field is defined and edu.field %} in {{ edu.field }}{% endif %}{% if edu.year is defined and edu.year %} ({{ edu.year }}){% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-            {% else %}
-            <p class="empty-state">No education records found.</p>
-            {% endif %}
-
-            <!-- Patents -->
-            {% if person.patents and person.patents | length > 0 %}
-            <div class="subsection-title">Patents</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Patent No.</th>
-                        <th>Date</th>
-                        <th>Classification</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for pat in person.patents %}
-                    <tr>
-                        <td>{{ pat.title if pat.title is defined else "—" }}</td>
-                        <td>{{ pat.patent_number if pat.patent_number is defined and pat.patent_number else "—" }}</td>
-                        <td>{{ pat.date if pat.date is defined and pat.date else "—" }}</td>
-                        <td>{{ pat.classification if pat.classification is defined and pat.classification else "—" }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            {% endif %}
-
-            <!-- Publications -->
-            {% if person.publications and person.publications | length > 0 %}
-            <div class="subsection-title">Publications</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Journal</th>
-                        <th>Year</th>
-                        <th>Citations</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for pub in person.publications %}
-                    <tr>
-                        <td>{{ pub.title if pub.title is defined else "—" }}</td>
-                        <td>{{ pub.journal if pub.journal is defined and pub.journal else "—" }}</td>
-                        <td>{{ pub.year if pub.year is defined and pub.year else "—" }}</td>
-                        <td>{{ pub.citations if pub.citations is defined and pub.citations else "—" }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            {% endif %}
-
-        </div>
-    </div>
-    {% endfor %}
-
-    <!-- ===== NEWS & MEDIA ===== -->
-    {% if inv.news and inv.news | length > 0 %}
-    <div class="section">
-        <div class="section-header">
-            <h2>News &amp; Media</h2>
-            <div class="subtitle">Recent coverage from news sources and press</div>
-        </div>
-        <div class="section-body">
-            {% for item in inv.news %}
-            <div class="news-item">
-                <div class="news-headline">
-                    {{ item.headline if item.headline is defined else "Untitled" }}
-                    {% if item.sentiment is defined and item.sentiment %}
-                    <span class="badge {% if item.sentiment == 'positive' %}badge-positive{% elif item.sentiment == 'negative' %}badge-negative{% else %}badge-neutral{% endif %}">
-                        {{ item.sentiment }}
-                    </span>
-                    {% endif %}
-                </div>
-                {% if item.summary is defined and item.summary %}
-                <div class="news-summary">{{ item.summary }}</div>
+                {% if inv.company.offering_amount is defined and inv.company.offering_amount %}
+                <tr><th>Offering</th><td>${{ "{:,.0f}".format(inv.company.offering_amount) }}</td></tr>
                 {% endif %}
-                <div class="news-meta">
-                    {% if item.source is defined and item.source %}<span>{{ item.source }}</span>{% endif %}
-                    {% if item.published_date is defined and item.published_date %}<span>{{ item.published_date }}</span>{% endif %}
-                    {% if item.source_url is defined and item.source_url %}<a href="{{ item.source_url }}" class="source-link" target="_blank">Source</a>{% endif %}
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    {% endif %}
-
-    <!-- ===== PROVENANCE LOG ===== -->
-    {% if inv.findings and inv.findings | length > 0 %}
-    <div class="section">
-        <div class="section-header">
-            <h2>Provenance Log</h2>
-            <div class="subtitle">Full audit trail of all extracted findings with source attribution</div>
-        </div>
-        <div class="section-body" style="padding: 0; overflow-x: auto;">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Facet</th>
-                        <th>Entity</th>
-                        <th>Category</th>
-                        <th>Source</th>
-                        <th>Confidence</th>
-                        <th>Method</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for f in inv.findings %}
-                    <tr>
-                        <td><strong>{{ f.facet }}</strong></td>
-                        <td>
-                            <span style="color: var(--text-muted); font-size: 11px;">{{ f.entity_type }}</span><br>
-                            {{ f.entity_name }}
-                        </td>
-                        <td>{{ f.category }}</td>
-                        <td>
-                            {% if f.source_url %}
-                            <a href="{{ f.source_url }}" class="source-link" target="_blank">{{ f.source_url[:60] }}{% if f.source_url | length > 60 %}...{% endif %}</a>
-                            {% else %}
-                            <span style="color: var(--text-muted);">—</span>
-                            {% endif %}
-                        </td>
-                        <td>
-                            {% set conf = (f.confidence * 100) | int %}
-                            <span class="confidence {% if conf >= 70 %}badge-high{% elif conf >= 40 %}badge-medium{% else %}badge-low{% endif %}">
-                                {{ conf }}%
-                            </span>
-                        </td>
-                        <td style="font-size: 11px; color: var(--text-muted);">{{ f.extraction_method }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
+                {% if inv.company.exemption_type is defined and inv.company.exemption_type %}
+                <tr><th>Exemption</th><td>{{ inv.company.exemption_type }}</td></tr>
+                {% endif %}
+                {% if inv.company.investor_count is defined and inv.company.investor_count %}
+                <tr><th>Investors</th><td>{{ inv.company.investor_count }}</td></tr>
+                {% endif %}
+                {% if inv.company.officers is defined and inv.company.officers %}
+                <tr><th>Officers</th><td>{{ inv.company.officers | join(", ") }}</td></tr>
+                {% endif %}
             </table>
         </div>
     </div>
-    {% endif %}
+</div>
+{% endif %}
+
+<!-- ===== FUNDING HISTORY TABLE ===== -->
+{% set funding_findings = [] %}
+{% for f in inv.findings if f.facet == 'funding' %}
+    {% if funding_findings.append(f) %}{% endif %}
+{% endfor %}
+{% if funding_findings | length > 0 %}
+<div class="section">
+    <div class="section-head">
+        <h2>Funding History</h2>
+        <span class="tag">{{ funding_findings | length }} round{{ 's' if funding_findings | length != 1 }}</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>Round</th>
+                    <th>Amount</th>
+                    <th>Valuation</th>
+                    <th>Date</th>
+                    <th>Investors</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in funding_findings %}
+                <tr>
+                    <td><strong>{{ f.content.round_type if f.content.round_type is defined and f.content.round_type else "—" }}</strong></td>
+                    <td>{% if f.content.amount_usd is defined and f.content.amount_usd %}${{ "{:,.0f}".format(f.content.amount_usd) }}{% else %}—{% endif %}</td>
+                    <td>{% if f.content.valuation is defined and f.content.valuation %}${{ "{:,.0f}".format(f.content.valuation) }}{% else %}—{% endif %}</td>
+                    <td>{{ f.content.date if f.content.date is defined and f.content.date else "—" }}</td>
+                    <td>{{ f.content.investors | join(", ") if f.content.investors is defined and f.content.investors else "—" }}</td>
+                    <td>{% if f.source_url %}<a href="{{ f.source_url }}" target="_blank">link</a>{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- ===== PERSONS ===== -->
+{% for person in inv.persons %}
+<div class="section">
+    <div class="person-bar">
+        <div class="avatar">{{ person.full_name[0] | upper }}</div>
+        <h2>{{ person.full_name }}</h2>
+    </div>
+    <div class="section-body">
+
+        <!-- Career -->
+        <div class="sub-label">Career History</div>
+        {% if person.roles and person.roles | length > 0 %}
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Company</th><th>Period</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                {% for role in person.roles %}
+                <tr>
+                    <td><strong>{{ role.title if role.title is defined else "—" }}</strong></td>
+                    <td>{{ role.company if role.company is defined and role.company else "—" }}</td>
+                    <td style="white-space:nowrap">
+                        {% if role.start_year is defined and role.start_year %}{{ role.start_year }}{% endif %}{% if role.end_year is defined and role.end_year %} – {{ role.end_year }}{% elif role.start_year is defined and role.start_year %} – Present{% endif %}
+                    </td>
+                    <td style="font-size:11px; color:var(--text-secondary)">{{ role.description if role.description is defined and role.description else "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No career history found.</p>
+        {% endif %}
+
+        <!-- Education -->
+        <div class="sub-label">Education</div>
+        {% if person.education and person.education | length > 0 %}
+        <table>
+            <thead>
+                <tr><th>Institution</th><th>Degree</th><th>Field</th><th>Year</th></tr>
+            </thead>
+            <tbody>
+                {% for edu in person.education %}
+                <tr>
+                    <td><strong>{{ edu.institution if edu.institution is defined else "—" }}</strong></td>
+                    <td>{{ edu.degree if edu.degree is defined and edu.degree else "—" }}</td>
+                    <td>{{ edu.field if edu.field is defined and edu.field else "—" }}</td>
+                    <td>{{ edu.year if edu.year is defined and edu.year else "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No education records found.</p>
+        {% endif %}
+
+        <!-- Patents -->
+        {% if person.patents and person.patents | length > 0 %}
+        <div class="sub-label">Patents</div>
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Patent No.</th><th>Date</th><th>Classification</th></tr>
+            </thead>
+            <tbody>
+                {% for pat in person.patents %}
+                <tr>
+                    <td><strong>{{ pat.title if pat.title is defined else "—" }}</strong></td>
+                    <td style="font-family:monospace">{{ pat.patent_number if pat.patent_number is defined and pat.patent_number else "—" }}</td>
+                    <td>{{ pat.date if pat.date is defined and pat.date else "—" }}</td>
+                    <td>{{ pat.classification if pat.classification is defined and pat.classification else "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        <!-- Publications -->
+        {% if person.publications and person.publications | length > 0 %}
+        <div class="sub-label">Publications</div>
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Journal</th><th>Year</th><th>Citations</th></tr>
+            </thead>
+            <tbody>
+                {% for pub in person.publications %}
+                <tr>
+                    <td><strong>{{ pub.title if pub.title is defined else "—" }}</strong></td>
+                    <td>{{ pub.journal if pub.journal is defined and pub.journal else "—" }}</td>
+                    <td>{{ pub.year if pub.year is defined and pub.year else "—" }}</td>
+                    <td>{{ pub.citations if pub.citations is defined and pub.citations else "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+    </div>
+</div>
+{% endfor %}
+
+<!-- ===== NEWS TABLE ===== -->
+{% if inv.news and inv.news | length > 0 %}
+<div class="section">
+    <div class="section-head">
+        <h2>News &amp; Media Coverage</h2>
+        <span class="tag">{{ inv.news | length }} article{{ 's' if inv.news | length != 1 }}</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr><th style="width:40%">Headline</th><th>Summary</th><th>Sentiment</th></tr>
+            </thead>
+            <tbody>
+                {% for item in inv.news %}
+                <tr>
+                    <td><strong>{{ item.headline if item.headline is defined else "—" }}</strong>
+                        {% if item.source is defined and item.source and item.source != '<UNKNOWN>' %}
+                        <br><span style="font-size:10px; color:var(--text-muted)">{{ item.source }}{% if item.published_date is defined and item.published_date and item.published_date != '<UNKNOWN>' %} &middot; {{ item.published_date }}{% endif %}</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size:11px; color:var(--text-secondary)">{{ item.summary if item.summary is defined and item.summary else "—" }}</td>
+                    <td>
+                        {% if item.sentiment is defined and item.sentiment %}
+                        <span class="badge {% if item.sentiment == 'positive' %}badge-positive{% elif item.sentiment == 'negative' %}badge-negative{% else %}badge-neutral{% endif %}">{{ item.sentiment }}</span>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- ===== PATENTS (Company-level) ===== -->
+{% set patent_findings = [] %}
+{% for f in inv.findings if f.facet == 'patents' %}
+    {% if patent_findings.append(f) %}{% endif %}
+{% endfor %}
+{% if patent_findings | length > 0 %}
+<div class="section">
+    <div class="section-head">
+        <h2>Patents &amp; IP</h2>
+        <span class="tag">{{ patent_findings | length }} patent{{ 's' if patent_findings | length != 1 }}</span>
+    </div>
+    <div class="section-body">
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Patent No.</th><th>Date</th><th>Entity</th><th>Co-Inventors</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                {% for f in patent_findings %}
+                <tr>
+                    <td><strong>{{ f.content.title if f.content.title is defined and f.content.title and f.content.title != '<UNKNOWN>' else "—" }}</strong></td>
+                    <td style="font-family:monospace">{{ f.content.patent_number if f.content.patent_number is defined and f.content.patent_number else "—" }}</td>
+                    <td>{{ f.content.date if f.content.date is defined and f.content.date else "—" }}</td>
+                    <td>{{ f.entity_name }}</td>
+                    <td style="font-size:11px">{{ f.content.co_inventors | join(", ") if f.content.co_inventors is defined and f.content.co_inventors else "—" }}</td>
+                    <td>{% if f.source_url %}<a href="{{ f.source_url }}" target="_blank">link</a>{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- ===== PROVENANCE LOG ===== -->
+{% if inv.findings and inv.findings | length > 0 %}
+<div class="section">
+    <div class="section-head">
+        <h2>Provenance Log</h2>
+        <span class="tag">{{ inv.findings | length }} records</span>
+    </div>
+    <div class="section-body" style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr><th>Facet</th><th>Type</th><th>Entity</th><th>Category</th><th>Confidence</th><th>Method</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                {% for f in inv.findings %}
+                <tr>
+                    <td><strong>{{ f.facet }}</strong></td>
+                    <td style="font-size:10px; text-transform:uppercase; color:var(--text-muted)">{{ f.entity_type }}</td>
+                    <td>{{ f.entity_name }}</td>
+                    <td>{{ f.category }}</td>
+                    <td>
+                        {% set conf = (f.confidence * 100) | int %}
+                        <span class="badge {% if conf >= 70 %}conf-high{% elif conf >= 40 %}conf-med{% else %}conf-low{% endif %}">{{ conf }}%</span>
+                    </td>
+                    <td style="font-size:10px; color:var(--text-muted); font-family:monospace">{{ f.extraction_method }}</td>
+                    <td>{% if f.source_url %}<a href="{{ f.source_url }}" target="_blank" style="font-size:11px">{{ f.source_url | truncate(50) }}</a>{% else %}<span style="color:var(--text-muted)">—</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
 
 </div>
 
 <!-- ===== FOOTER ===== -->
 <div class="footer">
     <strong>DD Scraper</strong> — Due Diligence Intelligence Report<br>
-    Generated {{ "now" }} | {{ inv.findings | length }} findings across {{ inv.metadata.facets_completed | length if inv.metadata and inv.metadata.facets_completed else 0 }} facets
-    {% if inv.metadata and inv.metadata.duration_seconds is defined %} | Completed in {{ inv.metadata.duration_seconds }}s{% endif %}<br>
-    <span style="color: #94a3b8;">This report is machine-generated. All findings should be independently verified.</span>
+    {{ inv.findings | length }} findings across {{ inv.metadata.facets_completed | length if inv.metadata and inv.metadata.facets_completed else 0 }} facets
+    {% if inv.metadata and inv.metadata.duration_seconds is defined %} | {{ inv.metadata.duration_seconds }}s{% endif %}<br>
+    <span style="color:#cbd5e1">Machine-generated report. All findings should be independently verified.</span>
 </div>
 
 </body>

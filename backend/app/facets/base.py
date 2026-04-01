@@ -35,7 +35,7 @@ class BaseFacet(ABC):
 
             urls = [r["url"] for r in search_results if r.get("url")]
             await on_progress(self.name, "crawling")
-            pages = await self.crawler.crawl_many(urls, max_pages=3)
+            pages = await self.crawler.crawl_many(urls, max_pages=12)
 
             await on_progress(self.name, "extracting")
             findings = await self._extract(company, persons, search_results, pages)

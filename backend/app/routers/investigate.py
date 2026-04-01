@@ -18,7 +18,10 @@ router = APIRouter()
 investigations: dict[str, dict] = {}
 investigation_progress: dict[str, list[dict]] = {}
 
-templates = Jinja2Templates(directory="app/templates")
+from pathlib import Path
+
+_template_dir = Path(__file__).resolve().parent.parent / "templates"
+templates = Jinja2Templates(directory=str(_template_dir))
 
 
 async def run_investigation(investigation_id: str, company: str, persons: list[str]):
