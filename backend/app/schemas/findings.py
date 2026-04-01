@@ -1,0 +1,69 @@
+from pydantic import BaseModel
+
+
+class RoleExtraction(BaseModel):
+    title: str
+    company: str | None = None
+    start_year: int | None = None
+    end_year: int | None = None
+    description: str | None = None
+
+
+class EducationExtraction(BaseModel):
+    institution: str
+    degree: str | None = None
+    field: str | None = None
+    year: int | None = None
+
+
+class PatentExtraction(BaseModel):
+    title: str
+    patent_number: str | None = None
+    date: str | None = None
+    classification: str | None = None
+    co_inventors: list[str] | None = None
+
+
+class PublicationExtraction(BaseModel):
+    title: str
+    journal: str | None = None
+    year: int | None = None
+    citations: int | None = None
+    co_authors: list[str] | None = None
+
+
+class FundingRoundExtraction(BaseModel):
+    round_type: str | None = None
+    amount_usd: float | None = None
+    date: str | None = None
+    investors: list[str] | None = None
+    valuation: float | None = None
+
+
+class NewsExtraction(BaseModel):
+    headline: str
+    summary: str | None = None
+    source: str | None = None
+    published_date: str | None = None
+    sentiment: str | None = None
+
+
+class SECFilingExtraction(BaseModel):
+    cik: str | None = None
+    officers: list[str] | None = None
+    offering_amount: float | None = None
+    exemption_type: str | None = None
+    investor_count: int | None = None
+    form_type: str | None = None
+    filing_date: str | None = None
+
+
+class FindingCreate(BaseModel):
+    entity_type: str
+    entity_name: str
+    facet: str
+    category: str
+    content: dict
+    source_url: str | None = None
+    confidence: float = 0.0
+    extraction_method: str = "tavily_summary"
