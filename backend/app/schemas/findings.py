@@ -7,6 +7,7 @@ class RoleExtraction(BaseModel):
     start_year: int | None = None
     end_year: int | None = None
     description: str | None = None
+    confidence: float | None = None
 
 
 class EducationExtraction(BaseModel):
@@ -14,6 +15,7 @@ class EducationExtraction(BaseModel):
     degree: str | None = None
     field: str | None = None
     year: int | None = None
+    confidence: float | None = None
 
 
 class PatentExtraction(BaseModel):
@@ -22,6 +24,7 @@ class PatentExtraction(BaseModel):
     date: str | None = None
     classification: str | None = None
     co_inventors: list[str] | None = None
+    confidence: float | None = None
 
 
 class PublicationExtraction(BaseModel):
@@ -30,6 +33,7 @@ class PublicationExtraction(BaseModel):
     year: int | None = None
     citations: int | None = None
     co_authors: list[str] | None = None
+    confidence: float | None = None
 
 
 class FundingRoundExtraction(BaseModel):
@@ -38,6 +42,7 @@ class FundingRoundExtraction(BaseModel):
     date: str | None = None
     investors: list[str] | None = None
     valuation: float | None = None
+    confidence: float | None = None
 
 
 class NewsExtraction(BaseModel):
@@ -46,6 +51,7 @@ class NewsExtraction(BaseModel):
     source: str | None = None
     published_date: str | None = None
     sentiment: str | None = None
+    confidence: float | None = None
 
 
 class SECFilingExtraction(BaseModel):
@@ -56,6 +62,7 @@ class SECFilingExtraction(BaseModel):
     investor_count: int | None = None
     form_type: str | None = None
     filing_date: str | None = None
+    confidence: float | None = None
 
 
 class FindingCreate(BaseModel):
@@ -65,5 +72,9 @@ class FindingCreate(BaseModel):
     category: str
     content: dict
     source_url: str | None = None
+    source_query: str | None = None
     confidence: float = 0.0
     extraction_method: str = "tavily_summary"
+    extraction_model: str | None = None
+    is_from_snippet: bool = False
+    provenance_chain: list[dict] | None = None

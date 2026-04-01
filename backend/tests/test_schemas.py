@@ -74,3 +74,60 @@ def test_finding_create():
         extraction_method="crawl4ai_llm",
     )
     assert f.facet == "background"
+
+
+# Phase 2: Confidence on extraction models + provenance on FindingCreate
+def test_all_extraction_models_have_confidence():
+    """Verify all extraction models have confidence field with None default."""
+    models = [
+        RoleExtraction(title="CEO"),
+        EducationExtraction(institution="MIT"),
+        PatentExtraction(title="Widget"),
+        PublicationExtraction(title="Paper"),
+        FundingRoundExtraction(),
+        NewsExtraction(headline="News"),
+        SECFilingExtraction(),
+    ]
+    for m in models:
+        assert hasattr(m, "confidence"), f"{type(m).__name__} missing confidence"
+        assert m.confidence is None  # default is None (LLM fills it)
+
+
+def test_confidence_accepts_float():
+    """Verify extraction models accept confidence float values."""
+    role = RoleExtraction(title="CEO", confidence=0.85)
+    assert role.confidence == 0.85
+
+
+def test_finding_create_provenance_fields():
+    """Verify FindingCreate has all provenance fields."""
+    f = FindingCreate(
+        entity_type="company",
+        entity_name="Acme",
+        facet="sec",
+        category="sec_filing",
+        content={"cik": "123"},
+        source_url="https://sec.gov/acme",
+        source_query='"Acme" SEC EDGAR Form D filing',
+        confidence=0.85,
+        extraction_method="crawl4ai_llm",
+        extraction_model="claude-opus-4",
+        is_from_snippet=False,
+        provenance_chain=[{"url": "https://sec.gov/acme", "query": "Acme SEC", "timestamp": "2026-04-01T12:00:00"}],
+    )
+    assert f.source_query == '"Acme" SEC EDGAR Form D filing'
+    assert f.extraction_model == "claude-opus-4"
+    assert f.is_from_snippet is False
+    assert len(f.provenance_chain) == 1
+
+
+def test_finding_create_provenance_defaults():
+    """Verify FindingCreate provenance fields have correct defaults."""
+    f = FindingCreate(
+        entity_type="company", entity_name="Acme",
+        facet="sec", category="sec_filing", content={},
+    )
+    assert f.source_query is None
+    assert f.extraction_model is None
+    assert f.is_from_snippet is False
+    assert f.provenance_chain is None
