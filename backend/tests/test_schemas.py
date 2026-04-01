@@ -131,3 +131,34 @@ def test_finding_create_provenance_defaults():
     assert f.extraction_model is None
     assert f.is_from_snippet is False
     assert f.provenance_chain is None
+
+
+def test_company_profile_extraction():
+    from app.schemas.findings import CompanyProfileExtraction
+    p = CompanyProfileExtraction(founded_year=2017, hq_location="Costa Mesa, CA", industry="Defense Technology", confidence=0.8)
+    assert p.founded_year == 2017
+    assert p.hq_location == "Costa Mesa, CA"
+    d = p.model_dump(exclude_none=True, exclude={"confidence"})
+    assert "confidence" not in d
+    assert d["founded_year"] == 2017
+
+
+def test_company_narrative_extraction():
+    from app.schemas.findings import CompanyNarrativeExtraction
+    n = CompanyNarrativeExtraction(
+        history_summary="Founded in 2017 by Palmer Luckey.",
+        mission_vision="Building next-gen defense technology.",
+        products_description="Autonomous drones and sensors.",
+        confidence=0.7,
+    )
+    assert n.history_summary.startswith("Founded")
+    d = n.model_dump(exclude_none=True, exclude={"confidence"})
+    assert "products_description" in d
+    assert "confidence" not in d
+
+
+def test_key_person_extraction():
+    from app.schemas.findings import KeyPersonExtraction
+    kp = KeyPersonExtraction(name="Palmer Luckey", title="Founder & CEO", relevance_score=1.0, confidence=0.9)
+    assert kp.name == "Palmer Luckey"
+    assert kp.relevance_score == 1.0

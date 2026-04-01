@@ -65,6 +65,29 @@ class SECFilingExtraction(BaseModel):
     confidence: float | None = None
 
 
+class CompanyProfileExtraction(BaseModel):
+    founded_year: int | None = None
+    hq_location: str | None = None
+    employee_count: int | None = None
+    industry: str | None = None
+    website: str | None = None
+    confidence: float | None = None
+
+
+class CompanyNarrativeExtraction(BaseModel):
+    history_summary: str | None = None
+    mission_vision: str | None = None
+    products_description: str | None = None
+    confidence: float | None = None
+
+
+class KeyPersonExtraction(BaseModel):
+    name: str
+    title: str | None = None
+    relevance_score: float = 0.5
+    confidence: float | None = None
+
+
 class FindingCreate(BaseModel):
     entity_type: str
     entity_name: str

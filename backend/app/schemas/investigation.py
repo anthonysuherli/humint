@@ -6,6 +6,10 @@ class InvestigateRequest(BaseModel):
     persons: list[str]
 
 
+class CompanyInvestigateRequest(BaseModel):
+    company: str
+
+
 class InvestigateResponse(BaseModel):
     investigation_id: str
     status: str
