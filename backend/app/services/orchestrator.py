@@ -3,6 +3,7 @@ import logging
 import time
 from typing import Callable, Awaitable
 
+from app.config import settings
 from app.facets.base import BaseFacet
 from app.facets.sec import SECFacet
 from app.facets.background import BackgroundFacet
@@ -11,6 +12,7 @@ from app.facets.patents import PatentsFacet
 from app.facets.funding import FundingFacet
 from app.facets.news import NewsFacet
 from app.schemas.findings import FindingCreate
+from app.services.merger import FindingMerger
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +29,9 @@ class Orchestrator:
                 PatentsFacet(), FundingFacet(), NewsFacet(),
             ]
         self.all_facet_names = ALL_FACET_NAMES
+        self.merger = FindingMerger()
+        self.crawl_semaphore = asyncio.Semaphore(settings.max_concurrent_crawls)
+        self.extraction_semaphore = asyncio.Semaphore(settings.max_concurrent_extractions)
 
     async def run(
         self,
@@ -34,15 +39,24 @@ class Orchestrator:
         persons: list[str],
         on_progress: Callable[[str, str], Awaitable[None]] | Callable,
     ) -> list[FindingCreate]:
-        async def safe_run(facet: BaseFacet) -> list[FindingCreate]:
+        async def safe_run(facet: BaseFacet) -> tuple[str, list[FindingCreate]]:
             try:
-                return await facet.run(company, persons, on_progress)
+                findings = await facet.run(
+                    company, persons, on_progress,
+                    crawl_semaphore=self.crawl_semaphore,
+                    extraction_semaphore=self.extraction_semaphore,
+                )
+                return facet.name, findings
             except Exception as e:
                 logger.error(f"Facet {facet.name} failed: {e}")
-                return []
+                return facet.name, []
 
         results = await asyncio.gather(*[safe_run(f) for f in self.facets])
-        return [finding for facet_findings in results for finding in facet_findings]
+
+        # Cross-facet merge
+        facet_results = {name: findings for name, findings in results}
+        merged = self.merger.merge_across_facets(facet_results)
+        return merged
 
     def assemble(
         self,
