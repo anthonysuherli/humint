@@ -1,3 +1,4 @@
+import os
 import logging
 from typing import TypeVar
 from pydantic import BaseModel
@@ -7,6 +8,9 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
+
+# Ensure litellm can find the API key
+os.environ.setdefault("ANTHROPIC_API_KEY", settings.anthropic_api_key)
 
 
 class ExtractorService:
