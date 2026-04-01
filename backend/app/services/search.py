@@ -7,7 +7,14 @@ logger = logging.getLogger(__name__)
 
 class SearchService:
     def __init__(self, client: AsyncTavilyClient | None = None):
-        self.client = client or AsyncTavilyClient(api_key=settings.tavily_api_key)
+        self._client = client
+        self._api_key = settings.tavily_api_key
+
+    @property
+    def client(self) -> AsyncTavilyClient:
+        if self._client is None:
+            self._client = AsyncTavilyClient(api_key=self._api_key)
+        return self._client
 
     async def search(self, query: str, max_results: int = 20) -> list[dict]:
         try:

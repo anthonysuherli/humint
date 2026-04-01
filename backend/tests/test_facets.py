@@ -1,4 +1,5 @@
 """Test facets with mocked services."""
+import asyncio
 import pytest
 from unittest.mock import AsyncMock
 from app.facets.sec import SECFacet
@@ -10,7 +11,10 @@ from app.facets.news import NewsFacet
 from app.schemas.findings import (
     SECFilingExtraction, RoleExtraction, EducationExtraction,
     PublicationExtraction, PatentExtraction, FundingRoundExtraction, NewsExtraction,
+    FindingCreate,
 )
+from app.facets.base import BaseFacet
+from app.services.query_engine import QueryStrategy, QueryEngine
 
 
 @pytest.mark.asyncio
@@ -136,3 +140,43 @@ async def test_news_facet():
     findings = await facet.run("Acme Corp", ["John Doe"], AsyncMock())
     assert len(findings) == 1
     assert findings[0].category == "news_article"
+
+
+class StubFacet(BaseFacet):
+    name = "stub"
+
+    def query_strategies(self) -> list[QueryStrategy]:
+        return [
+            QueryStrategy(template='"{company}" test query', priority=1),
+        ]
+
+    async def _extract_page(self, content, company, persons, source_url, source_query):
+        return [FindingCreate(
+            entity_type="company", entity_name=company, facet="stub",
+            category="test", content={"data": "extracted"},
+            source_url=source_url, source_query=source_query,
+            confidence=0.8, extraction_method="crawl4ai_llm",
+        )]
+
+
+@pytest.mark.asyncio
+async def test_base_facet_new_pipeline():
+    query_engine = AsyncMock()
+    query_engine.run = AsyncMock(return_value=[
+        {"url": "https://a.com", "title": "A", "content": "page A content", "_source_query": "test query"},
+        {"url": "https://b.com", "title": "B", "content": "page B content", "_source_query": "test query"},
+    ])
+    crawler = AsyncMock()
+    crawler.crawl_many = AsyncMock(return_value=["page A markdown", "page B markdown"])
+
+    progress_calls = []
+    async def on_progress(facet, status): progress_calls.append((facet, status))
+
+    facet = StubFacet(crawler=crawler)
+    facet.query_engine = query_engine
+    semaphore = asyncio.Semaphore(10)
+    findings = await facet.run("Acme Corp", ["John Doe"], on_progress, extraction_semaphore=semaphore)
+
+    assert len(findings) >= 1
+    assert "searching" in [s for _, s in progress_calls]
+    assert "done" in [s for _, s in progress_calls]
