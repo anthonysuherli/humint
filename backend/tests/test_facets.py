@@ -8,12 +8,16 @@ from app.facets.academic import AcademicFacet
 from app.facets.patents import PatentsFacet
 from app.facets.funding import FundingFacet
 from app.facets.news import NewsFacet
+from app.facets.company_profile import CompanyProfileFacet
+from app.facets.person_discovery import PersonDiscoveryFacet
 from app.facets.base import BaseFacet
 from app.services.query_engine import QueryStrategy, QueryEngine
 from app.services.merger import FindingMerger
 from app.schemas.findings import (
     SECFilingExtraction, RoleExtraction, EducationExtraction,
     PublicationExtraction, PatentExtraction, FundingRoundExtraction, NewsExtraction,
+    CompanyProfileExtraction, CompanyNarrativeExtraction,
+    KeyPersonExtraction,
     FindingCreate,
 )
 
@@ -120,6 +124,28 @@ async def test_news_facet():
 
 
 @pytest.mark.asyncio
+async def test_company_profile_facet_produces_findings():
+    facet = CompanyProfileFacet()
+    facet.search.search = AsyncMock(return_value=[
+        {"url": "https://example.com/about", "title": "About Anduril", "content": "Anduril was founded in 2017."},
+    ])
+    facet.crawler._crawl_url = AsyncMock(return_value="Anduril Industries founded in 2017 in Costa Mesa.")
+    facet.extractor.extract = AsyncMock(side_effect=lambda content, response_model, prompt, **kw:
+        CompanyProfileExtraction(founded_year=2017, hq_location="Costa Mesa, CA", industry="Defense", confidence=0.8)
+        if response_model == CompanyProfileExtraction
+        else CompanyNarrativeExtraction(history_summary="Founded in 2017.", confidence=0.7)
+    )
+
+    findings = await facet.run("Anduril Industries", [], AsyncMock())
+    assert len(findings) > 0
+    categories = {f.category for f in findings}
+    assert "company_profile" in categories or "company_narrative" in categories
+    for f in findings:
+        assert f.facet == "company_profile"
+        assert f.entity_type == "company"
+
+
+@pytest.mark.asyncio
 async def test_findings_have_provenance():
     facet = _make_facet(FundingFacet, [
         FundingRoundExtraction(round_type="Seed", amount_usd=2_000_000, confidence=0.9),
@@ -128,3 +154,42 @@ async def test_findings_have_provenance():
     assert findings[0].source_url is not None
     assert findings[0].provenance_chain is not None
     assert len(findings[0].provenance_chain) >= 1
+
+
+@pytest.mark.asyncio
+async def test_person_discovery_finds_persons():
+    facet = PersonDiscoveryFacet()
+    facet.search.search = AsyncMock(return_value=[
+        {"url": "https://example.com/team", "title": "Team", "content": "Palmer Luckey founded Anduril."},
+    ])
+    facet.crawler._crawl_url = AsyncMock(return_value="Palmer Luckey is the founder. Brian Schimpf is CEO.")
+    facet.extractor.extract = AsyncMock(return_value=[
+        KeyPersonExtraction(name="Palmer Luckey", title="Founder", relevance_score=1.0, confidence=0.9),
+        KeyPersonExtraction(name="Brian Schimpf", title="CEO", relevance_score=0.95, confidence=0.85),
+    ])
+
+    findings = await facet.run("Anduril Industries", [], AsyncMock())
+    assert len(findings) >= 2
+    names = {f.entity_name for f in findings}
+    assert "Palmer Luckey" in names
+    assert "Brian Schimpf" in names
+    for f in findings:
+        assert f.category == "key_person"
+        assert f.entity_type == "person"
+        assert f.content.get("title") is not None
+
+
+@pytest.mark.asyncio
+async def test_person_discovery_caps_at_5():
+    facet = PersonDiscoveryFacet()
+    facet.search.search = AsyncMock(return_value=[
+        {"url": "https://example.com/team", "title": "Team", "content": "Large team page."},
+    ])
+    facet.crawler._crawl_url = AsyncMock(return_value="Many executives listed.")
+    facet.extractor.extract = AsyncMock(return_value=[
+        KeyPersonExtraction(name=f"Person {i}", title=f"Title {i}", relevance_score=1.0 - i * 0.1, confidence=0.8)
+        for i in range(8)
+    ])
+
+    findings = await facet.run("TestCo", [], AsyncMock())
+    assert len(findings) <= 5
