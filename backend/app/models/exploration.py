@@ -31,6 +31,7 @@ class Exploration(BaseModel):
     id: str = Field(default_factory=lambda: uuid4().hex[:8])
     project_id: str
     prompt: str
+    mode: str = "explore"
     status: str = "pending"
     search_queries: list[str] = Field(default_factory=list)
     sources: list[Source] = Field(default_factory=list)

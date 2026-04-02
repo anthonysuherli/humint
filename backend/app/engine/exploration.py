@@ -26,18 +26,19 @@ class ExplorationEngine:
         self,
         project_name: str,
         prompt: str,
+        mode: str = "explore",
         on_progress: Callable[[str], Awaitable[None]] | None = None,
     ) -> Exploration:
         async def _progress(status: str) -> None:
             if on_progress:
                 await on_progress(status)
 
-        exploration = Exploration(project_id=project_name, prompt=prompt, status="running")
+        exploration = Exploration(project_id=project_name, prompt=prompt, mode=mode, status="running")
 
         try:
             # Phase 1: Plan
             await _progress("planning")
-            plan = await self._planner.plan(prompt)
+            plan = await self._planner.plan(prompt, mode=mode)
             exploration.search_queries = [sq.query for sq in plan.search_queries]
 
             # Phase 2: Search

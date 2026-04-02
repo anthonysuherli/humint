@@ -72,3 +72,20 @@ async def test_plan_handles_broad_prompt(planner):
     with patch.object(planner, "_call_llm", new_callable=AsyncMock, return_value=mock_plan):
         plan = await planner.plan("Tell me about Anduril")
     assert len(plan.expected_categories) > 1
+
+
+@pytest.mark.asyncio
+async def test_plan_with_explore_mode(planner):
+    mock_plan = _mock_plan_response()
+    with patch.object(planner, "_call_llm", new_callable=AsyncMock, return_value=mock_plan) as mock_call:
+        plan = await planner.plan("Anduril funding", mode="explore")
+    assert isinstance(plan, ExplorationPlan)
+    mock_call.assert_called_once_with("Anduril funding", "explore")
+
+
+@pytest.mark.asyncio
+async def test_plan_with_learn_mode(planner):
+    mock_plan = _mock_plan_response()
+    with patch.object(planner, "_call_llm", new_callable=AsyncMock, return_value=mock_plan) as mock_call:
+        plan = await planner.plan("how do transformers work", mode="learn")
+    mock_call.assert_called_once_with("how do transformers work", "learn")
