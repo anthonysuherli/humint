@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers.investigate import router as investigate_router
 
-app = FastAPI(title="DD Scraper", version="0.2.0")
+from app.routers import projects, explorations, findings
+
+app = FastAPI(title="Delapan", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -11,7 +12,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(investigate_router)
+app.include_router(projects.router)
+app.include_router(explorations.router)
+app.include_router(findings.router)
 
 
 @app.get("/health")
