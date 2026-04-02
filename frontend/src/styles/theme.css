@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --neon: #39ff14;
+  --neon-dim: rgba(57, 255, 20, 0.53);
+  --neon-glow: rgba(57, 255, 20, 0.15);
+  --bg: #0a0a0a;
+  --surface: #1a1a1a;
+  --border: rgba(57, 255, 20, 0.2);
+  --text: #e0e0e0;
+  --text-muted: #888888;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(57, 255, 20, 0.27);
+  border-radius: 3px;
+}
