@@ -7,7 +7,7 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-from app.models import Base
+from app.db_models import Base
 target_metadata = Base.metadata
 
 
