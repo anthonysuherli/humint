@@ -25,6 +25,18 @@ delapan explore "my-project" "What funding has Anduril raised?"
 delapan findings "my-project"
 ```
 
+### Frontend
+```bash
+# Install frontend
+cd frontend && npm install
+
+# Run dev server (proxies API to backend on :8000)
+cd frontend && npm run dev
+
+# Build for production
+cd frontend && npm run build
+```
+
 ## Architecture
 
 ### Pipeline Flow
@@ -43,6 +55,10 @@ delapan findings "my-project"
 - `backend/app/store/project_store.py` -- JSON flat-file persistence
 - `backend/app/routers/` -- FastAPI endpoints: projects, explorations, findings
 - `backend/app/cli/main.py` -- typer CLI
+- `frontend/src/` -- React + Vite + Tailwind dashboard (Neon Noir theme)
+- `frontend/src/components/` -- Console, LiveResults, KBBrowser, TopBar, FindingCard
+- `frontend/src/hooks/` -- useProjects, useFindings, useWebSocket
+- `frontend/src/lib/` -- API client, command parser
 
 ### Storage
 ```
