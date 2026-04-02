@@ -120,3 +120,41 @@ class TestExplorationEndpoints:
         assert resp.status_code == 200
         assert len(resp.json()) == 1
         assert resp.json()[0]["prompt"] == "test prompt"
+
+
+class TestExploreEndpoint:
+    def test_explore_returns_exploration_id(self, client, tmp_store):
+        from unittest.mock import patch, AsyncMock
+        client.post("/projects", json={"name": "proj"})
+
+        with patch("app.routers.explorations.ExplorationEngine") as MockEngine:
+            mock_engine = AsyncMock()
+            from app.models import Exploration
+            mock_engine.run.return_value = Exploration(
+                project_id="proj", prompt="test", mode="explore", status="completed"
+            )
+            MockEngine.return_value = mock_engine
+
+            resp = client.post("/projects/proj/explore", json={"prompt": "test query", "mode": "explore"})
+
+        assert resp.status_code == 202
+        data = resp.json()
+        assert "exploration_id" in data
+        assert data["status"] == "started"
+
+    def test_explore_with_learn_mode(self, client, tmp_store):
+        from unittest.mock import patch, AsyncMock
+        client.post("/projects", json={"name": "proj"})
+
+        with patch("app.routers.explorations.ExplorationEngine") as MockEngine:
+            mock_engine = AsyncMock()
+            from app.models import Exploration
+            mock_engine.run.return_value = Exploration(
+                project_id="proj", prompt="test", mode="learn", status="completed"
+            )
+            MockEngine.return_value = mock_engine
+
+            resp = client.post("/projects/proj/explore", json={"prompt": "how do LLMs work", "mode": "learn"})
+
+        assert resp.status_code == 202
+        assert resp.json()["status"] == "started"

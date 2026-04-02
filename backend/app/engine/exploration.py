@@ -28,10 +28,15 @@ class ExplorationEngine:
         prompt: str,
         mode: str = "explore",
         on_progress: Callable[[str], Awaitable[None]] | None = None,
+        on_finding: Callable[[dict], Awaitable[None]] | None = None,
     ) -> Exploration:
         async def _progress(status: str) -> None:
             if on_progress:
                 await on_progress(status)
+
+        async def _emit_finding(finding: Finding) -> None:
+            if on_finding:
+                await on_finding(finding.model_dump())
 
         exploration = Exploration(project_id=project_name, prompt=prompt, mode=mode, status="running")
 
@@ -130,6 +135,7 @@ class ExplorationEngine:
                             extraction_model=ext_result.model_used,
                         )
                     )
+                    await _emit_finding(findings[-1])
 
             # Phase 6: Merge
             await _progress("merging")
