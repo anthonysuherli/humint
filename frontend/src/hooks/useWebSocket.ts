@@ -37,7 +37,14 @@ export function useWebSocket() {
     };
 
     ws.onerror = () => setStatus("error");
-    ws.onclose = () => {};
+    ws.onclose = () => {
+      if (!wsRef.current) return;
+      wsRef.current = null;
+      setDone((prev) => {
+        if (!prev) setStatus("error");
+        return true;
+      });
+    };
   }, []);
 
   const disconnect = useCallback(() => {

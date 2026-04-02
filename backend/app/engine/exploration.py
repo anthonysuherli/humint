@@ -36,7 +36,7 @@ class ExplorationEngine:
 
         async def _emit_finding(finding: Finding) -> None:
             if on_finding:
-                await on_finding(finding.model_dump())
+                await on_finding(finding.model_dump(mode="json"))
 
         exploration = Exploration(project_id=project_name, prompt=prompt, mode=mode, status="running")
 

@@ -50,12 +50,16 @@ async def explore(project_name: str, req: ExploreRequest):
             msg = {"type": "finding", "data": finding_data}
             await _broadcast(exploration_id, msg)
 
-        result = await engine.run(
-            project_name, req.prompt, mode=req.mode,
-            on_progress=_on_progress, on_finding=_on_finding,
-        )
-        done_msg = {"type": "done", "exploration_id": result.id, "finding_count": result.finding_count}
-        await _broadcast(exploration_id, done_msg)
+        try:
+            result = await engine.run(
+                project_name, req.prompt, mode=req.mode,
+                on_progress=_on_progress, on_finding=_on_finding,
+            )
+            done_msg = {"type": "done", "exploration_id": result.id, "finding_count": result.finding_count}
+            await _broadcast(exploration_id, done_msg)
+        except Exception:
+            done_msg = {"type": "done", "exploration_id": exploration_id, "finding_count": 0}
+            await _broadcast(exploration_id, done_msg)
 
     asyncio.create_task(_run())
     return {"exploration_id": exploration_id, "status": "started"}

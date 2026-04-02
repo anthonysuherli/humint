@@ -1,8 +1,9 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import TopBar from "./components/TopBar";
 import Console from "./components/Console";
 import LiveResults from "./components/LiveResults";
 import KBBrowser from "./components/KBBrowser";
+import HelpPanel from "./components/HelpPanel";
 import { useWebSocket } from "./hooks/useWebSocket";
 import { startExploration } from "./lib/api";
 import { parseCommand } from "./lib/parseCommand";
@@ -13,7 +14,19 @@ export default function App() {
   );
   const [running, setRunning] = useState(false);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [helpOpen, setHelpOpen] = useState(false);
   const { connect, status, liveFindings, done } = useWebSocket();
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.key === "h") {
+        e.preventDefault();
+        setHelpOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
   const handleSelectProject = useCallback((name: string) => {
     setProject(name);
@@ -53,6 +66,8 @@ export default function App() {
       <div className="px-3 pb-3">
         <KBBrowser projectName={project} refreshTrigger={refreshTrigger} />
       </div>
+
+      <HelpPanel open={helpOpen} onClose={() => setHelpOpen(false)} />
     </div>
   );
 }

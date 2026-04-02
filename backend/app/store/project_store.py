@@ -45,6 +45,7 @@ class ProjectStore:
 
     def save_exploration(self, project_name: str, exploration: Exploration) -> None:
         exp_dir = self._project_dir(project_name) / "explorations"
+        exp_dir.mkdir(parents=True, exist_ok=True)
         date_prefix = exploration.created_at.strftime("%Y-%m-%d")
         filename = f"{date_prefix}-{exploration.id}.json"
         (exp_dir / filename).write_text(
@@ -75,6 +76,7 @@ class ProjectStore:
     ) -> None:
         findings_dir = self._project_dir(project_name) / "findings" / exploration_id
         findings_dir.mkdir(parents=True, exist_ok=True)
+
         for i, finding in enumerate(findings, start=1):
             filename = f"finding-{i:03d}.json"
             (findings_dir / filename).write_text(

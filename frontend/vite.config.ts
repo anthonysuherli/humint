@@ -6,12 +6,12 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/projects": "http://localhost:8000",
+      "/projects": "http://localhost:8001",
       "/ws": {
-        target: "ws://localhost:8000",
+        target: "ws://localhost:8001",
         ws: true,
       },
-      "/health": "http://localhost:8000",
+      "/health": "http://localhost:8001",
     },
   },
 });
