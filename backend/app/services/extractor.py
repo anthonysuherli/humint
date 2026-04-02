@@ -74,6 +74,38 @@ class ExtractorService:
                 model_used=model,
             )
 
+    async def extract_findings(
+        self,
+        content: str,
+        extraction_prompt: str,
+        source_url: str = "",
+        source_query: str = "",
+        use_fallback: bool = False,
+        max_content_length: int | None = None,
+    ) -> "ExtractionResult":
+        """Extract findings as list of dicts using a dynamic prompt."""
+        max_len = max_content_length or settings.max_content_per_page
+        truncated = content[:max_len]
+        model = self.fallback_model if use_fallback else self.default_model
+
+        try:
+            findings = await self._extract(
+                content=truncated,
+                response_model=list[dict],
+                prompt=extraction_prompt,
+                use_fallback=use_fallback,
+            )
+        except Exception:
+            findings = []
+
+        return ExtractionResult(
+            findings=findings if isinstance(findings, list) else [],
+            source_url=source_url,
+            source_query=source_query,
+            token_count=len(truncated) // 4,
+            model_used=model,
+        )
+
     async def _extract(
         self,
         content: str,

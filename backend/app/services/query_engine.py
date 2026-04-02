@@ -63,6 +63,38 @@ class QueryEngine:
 
         return all_results
 
+    async def run_queries(self, search_queries: list) -> list[dict]:
+        """Run a list of SearchQuery objects (from ExplorationPlan)."""
+        from app.models.exploration import SearchQuery as SQ
+
+        by_priority: dict[int, list[SQ]] = {}
+        for sq in search_queries:
+            by_priority.setdefault(sq.priority, []).append(sq)
+
+        seen_urls: set[str] = set()
+        all_results: list[dict] = []
+
+        for priority in sorted(by_priority.keys()):
+            if priority == 2 and len(all_results) >= self.fallback_threshold:
+                continue
+            if priority == 3 and len(all_results) >= self.expansion_threshold:
+                continue
+
+            queries = by_priority[priority]
+            for sq in queries:
+                query_str = sq.query
+                if sq.domain_filter:
+                    query_str = f"{query_str} {sq.domain_filter}"
+                results = await self.search.search(query_str, max_results=sq.max_results)
+                for r in results:
+                    url = r.get("url", "")
+                    if url and url not in seen_urls:
+                        seen_urls.add(url)
+                        r["_source_query"] = sq.query
+                        all_results.append(r)
+
+        return all_results
+
     def _expand_template(
         self, strategy: QueryStrategy, company: str, persons: list[str]
     ) -> list[str]:

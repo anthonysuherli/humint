@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     max_concurrent_extractions: int = 10
 
     # Merging
-    fuzzy_match_threshold: float = 0.85
+    fuzzy_match_threshold: float = 0.80
     min_confidence_threshold: float = 0.2
 
     # Store
